@@ -158,8 +158,28 @@ class CheckRepoTest(unittest.TestCase):
         self.assertEqual(kinds(routes(checks=2, run_age=4 * 60)), ["runs-stale"])
 
     def test_no_open_prs_means_no_stale_alert(self):
-        r = routes(checks=2, run_age=24 * 60)
+        r = routes(checks=2, run_age=23 * 60)
         r[f"{BASE}/pulls?state=open&per_page=100"] = []
+        self.assertEqual(kinds(r), [])
+
+    def test_silent_repo_without_prs(self):
+        # firmware 2026-12-05 to 12-14: every workflow "active", no PR open, no runs.
+        r = routes(checks=2, run_age=9 * 24 * 60)
+        r[f"{BASE}/pulls?state=open&per_page=100"] = []
+        found = ag.check_repo(FakeGitHub(r), "luci", NOW, GRACE, STALE)
+        self.assertEqual([f["kind"] for f in found], ["runs-silent"])
+        self.assertIn("last run", found[0]["detail"])
+
+    def test_repo_that_never_ran_is_silent(self):
+        r = routes(checks=2)
+        r[f"{BASE}/pulls?state=open&per_page=100"] = []
+        r[f"{BASE}/actions/runs?per_page=1"] = {"workflow_runs": []}
+        self.assertEqual(kinds(r), ["runs-silent"])
+
+    def test_repo_without_workflows_is_not_silent(self):
+        r = routes(checks=2, run_age=9 * 24 * 60)
+        r[f"{BASE}/pulls?state=open&per_page=100"] = []
+        r[f"{BASE}/actions/workflows?per_page=100"] = {"workflows": []}
         self.assertEqual(kinds(r), [])
 
     def test_repo_that_never_ran_with_open_pr(self):

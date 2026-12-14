@@ -370,7 +370,7 @@ def checks_fallback_findings(prs: list[dict]) -> dict[str, dict]:
 def guard_findings(gh, repo: str, now: datetime) -> dict[str, dict]:
     found = {}
     for f in ag.check_repo(gh, repo, now, timedelta(minutes=20), timedelta(hours=3)):
-        detail = DIGITS.sub("#", f["detail"]) if f["kind"] in ("runs-stale", "runs-held") else f["detail"]
+        detail = DIGITS.sub("#", f["detail"]) if f["kind"] in ("runs-stale", "runs-held", "runs-silent") else f["detail"]
         url = f"https://github.com/{ORG}/{repo}/actions"
         text = f"{ORG}/{repo} {f['kind']}: {f['detail']}"
         if f.get("pr"):
@@ -379,6 +379,11 @@ def guard_findings(gh, repo: str, now: datetime) -> dict[str, dict]:
                 text += (f"; if no PR in this repo gets checks, GitHub stopped creating runs: click the fork "
                          f"banner at https://github.com/{ORG}/{repo}/actions or set 'Allow all actions' at "
                          f"https://github.com/{ORG}/{repo}/settings/actions")
+        elif f["kind"] == "runs-silent":
+            text += ("; GitHub has stopped creating runs here (the fork hold). Open the Actions tab and click "
+                     "the enable button on the fork banner. No banner? Set 'Allow all actions' at "
+                     f"https://github.com/{ORG}/{repo}/settings/actions. Saving FORK_ACTIONS_TOKEN at "
+                     f"https://github.com/{ORG}/setup/settings/secrets/actions lets the setup guard fix this itself")
         elif f["kind"] == "runs-held":
             url = f"https://github.com/{ORG}/{repo}/actions"
             text += ("; GitHub is holding the runs, not a runner shortage. Open the Actions tab and click "

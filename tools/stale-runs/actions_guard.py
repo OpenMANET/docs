@@ -32,6 +32,9 @@ Checks, per repo:
                    needs no admin token.
                    PR runs on a commit that is no longer an open PR's head
                    are ignored: nothing waits on them.
+  runs-silent      no open PRs, yet no workflow run of any kind in 24 hours,
+                   although every repo's merge sweep is scheduled every 6 hours.
+                   Catches the same fork hold when no PR is open to show it.
 
 Examples:
 
@@ -60,6 +63,11 @@ ORG = sr.ORG
 
 
 HELD = timedelta(minutes=15)
+# Every repo schedules the "Handle passing PRs" sweep every 6 hours. GitHub throttles
+# org crons to one run per 5-8 hours, so a full day with no run of any kind means
+# GitHub has stopped creating runs (firmware went silent 2026-12-05, docs and
+# packages 2026-12-10, with every workflow still "active" and no PR open to notice).
+SILENT = timedelta(hours=24)
 
 
 def _superseded(gh, full: str, run: dict, created: datetime) -> bool:
@@ -112,7 +120,7 @@ def head_checks(gh, full: str, sha: str, per_page: int = 100) -> tuple[list[dict
 
 
 def check_repo(gh, repo: str, now: datetime, grace: timedelta, stale: timedelta,
-               held: timedelta = HELD) -> list[dict]:
+               held: timedelta = HELD, silent: timedelta = SILENT) -> list[dict]:
     """Return findings for one repo. `gh` needs only a .get(path) method."""
     full = f"/repos/{ORG}/{repo}"
     findings: list[dict] = []
@@ -179,13 +187,16 @@ def check_repo(gh, repo: str, now: datetime, grace: timedelta, stale: timedelta,
                          f"({stuck[0][1].get('name', '?')})",
             runs=[r.get("html_url", "") for _, r in stuck[:3]])
 
-    if prs:
-        runs = gh.get(f"{full}/actions/runs?per_page=1").get("workflow_runs", [])
-        newest = sr.parse_ts(runs[0]["created_at"]) if runs else None
-        if newest is None or now - newest > stale:
-            hours = "never" if newest is None else f"{(now - newest).total_seconds() / 3600:.1f}h ago"
-            add("runs-stale", f"{len(prs)} open PR(s) but the newest workflow run was {hours}",
-                open_prs=len(prs))
+    runs = gh.get(f"{full}/actions/runs?per_page=1").get("workflow_runs", [])
+    newest = sr.parse_ts(runs[0]["created_at"]) if runs else None
+    hours = "never" if newest is None else f"{(now - newest).total_seconds() / 3600:.1f}h ago"
+    if prs and (newest is None or now - newest > stale):
+        add("runs-stale", f"{len(prs)} open PR(s) but the newest workflow run was {hours}",
+            open_prs=len(prs))
+    elif workflows and (newest is None or now - newest > silent):
+        since = "" if newest is None else f" (last run {runs[0]['created_at'][:10]})"
+        add("runs-silent", f"no workflow run at all in {silent.total_seconds() / 3600:.0f}h{since}, "
+                           f"although the merge sweep is scheduled every 6h", last=hours)
     return findings
 
 

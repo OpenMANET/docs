@@ -490,6 +490,17 @@ class FixOnceTest(unittest.TestCase):
         self.assertIn(key, b, "the key must not change as the run ages, or it re-alerts every cycle")
         self.assertIn("https://github.com/ghostnet-labs/luci/settings/actions", item["text"])
 
+    def test_silent_repo_alert_is_crit_with_fix_links_and_stable_key(self):
+        def silent(days):
+            return cw.guard_findings(FakeGitHub(repo_routes(prs=[], run_age=days * 24 * 60)), "luci", NOW)
+        a, b = silent(2), silent(9)
+        (key, item), = [(k, v) for k, v in a.items() if "runs-silent" in k]
+        self.assertEqual(item["level"], "crit")
+        self.assertEqual(item["url"], "https://github.com/ghostnet-labs/luci/actions")
+        self.assertIn("https://github.com/ghostnet-labs/luci/settings/actions", item["text"])
+        self.assertIn("FORK_ACTIONS_TOKEN", item["text"])
+        self.assertIn(key, b, "the key must not change as the silence grows")
+
     def test_no_checks_alert_links_actions_page_and_settings(self):
         found = cw.guard_findings(FakeGitHub(repo_routes(checks=[])), "luci", NOW)
         item = next(v for k, v in found.items() if "pr-no-checks" in k)
