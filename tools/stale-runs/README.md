@@ -103,6 +103,7 @@ exists because luci's workflows were off for four days (2026-10-30 to
 | `pr-no-checks` | a ready PR head has no check runs or statuses after 20 minutes |
 | `runs-stale` | open PRs exist but the newest run is older than 3 hours |
 | `runs-held` | a run queued 15+ min (`--held-minutes`) that GitHub has given no jobs: GitHub is holding it (fork enable banner), not waiting for a runner. PR runs on a commit that is no longer an open PR's head are ignored (old heads and closed PRs have nothing waiting on them), and so is a run that a newer run of the same workflow on the same commit replaced (GitHub refuses to cancel a frozen re-run) |
+| `runs-silent` | no open PR, yet no workflow run of any kind for 24 hours, although every repo schedules the merge sweep every 6 hours: GitHub has stopped creating runs (firmware 2026-12-05 to 12-14, docs and packages from 12-10, all workflows still `active`) |
 
 Exit 1 means a finding, so a LaunchAgent or any watchdog can page on it:
 
