@@ -1,6 +1,6 @@
 # Bench compute tracks compared
 
-**This is a dated snapshot from 2026-12-07, not a purchasing record.** Nothing has been bought, so no board has booted our image and nothing here is measured. Every power, runtime and RF figure is calculated from datasheets and schematics in the track folders. Purchases go through [GHO-36](https://linear.app/ghostnet-labs/issue/GHO-36) and the Linear "OpenMANET POC — Purchase BOM". The visual version, with photos and the full 187-board screen, is the [Manet Bench Compute Screen](https://claude.ai/artifact/Sm3hWVZPsHHcJnTMRVeCXe). A daily refresh keeps this file and that page in step.
+**This is a dated snapshot from 2026-12-14, not a purchasing record.** Nothing has been bought, so no board has booted our image and nothing here is measured. Every power, runtime and RF figure is calculated from datasheets and schematics in the track folders. Purchases go through [GHO-36](https://linear.app/ghostnet-labs/issue/GHO-36) and the Linear "OpenMANET POC — Purchase BOM". The visual version, with photos and the full 187-board screen, is the [Manet Bench Compute Screen](https://claude.ai/artifact/Sm3hWVZPsHHcJnTMRVeCXe). A daily refresh keeps this file and that page in step.
 
 Per-track detail stays in each track folder; this file only lines the tracks up.
 
@@ -26,7 +26,7 @@ Costs come from each track's `build-list.md`; draw and runtime from each `power-
 
 | | CM5 | Venice | NanoPC-T6 LTS | Protectli |
 |---|---|---|---|---|
-| One node, full build | about $497 | about $1,216 | about $463 | about $1,130 |
+| One node, full build | about $497 | about $1,216 | about $463 | about $1,190 |
 | Draw from pack, typical | about 10.5 W | 9 to 13 W | 8 to 15 W | about 15 W |
 | Draw, peak | about 27 W | 15.8 W worst case | about 24 W worst case | about 38 W |
 | Runtime, typical | about 7.4 h | 5.8 to 8.4 h | 5.0 to 9.5 h | about 5.2 h |
@@ -52,9 +52,9 @@ Both Waveshare carriers are in use, for different jobs, and run the same `bcm271
 - A 3052 card does not fit the NanoPC-T6 LTS E-key bay cleanly ([nanopc-t6/e-key-fit.md](nanopc-t6/e-key-fit.md)).
 - Rockchip kernels prepare again: the duplicate patches that rejected at patch time are gone, and `016-v6.13` is the single remaining copy of the combphy patch.
 - The INA228 backport is one shared kernel package for every track except Venice.
-- The full Protectli node costs about $1,130, not $720: the $419 box is barebone, and the node also needs RAM, storage, a Wi-Fi kit, a 12 V converter and a MAX3232.
+- The full Protectli node costs about $1,190, not $720: the $479 box is barebone, and the node also needs RAM, storage, a Wi-Fi kit, a 12 V converter and a MAX3232.
 - The Venice worst case, about 15.8 W, exceeds Gateworks' "up to 15 W" figure.
 - The CM5-DUAL-ETH-BASE buck computes to about 5.40 V; measure it before seating a CM5.
 - The firmware CI boots the x86-64 image in QEMU, checks first boot, the UI and OTA, and runs three copies as a batman-adv mesh (firmware 90b8ba3, 51ee8f5). This is emulation: the VP2430e's Wi-Fi card, PPS and power are not exercised. Firmware PRs build a smoke set of boards, every board builds every 6 hours, and the rockchip and bcm27xx kernel patches were refreshed for 6.6.159 (firmware 2c23aca).
 - [D-052](../decisions.md) adds four USB receivers to each POC node (A-27): a FlightAware Pro Stick Plus, a FlightAware Pro Stick, an Airspy R2 and a Nooelec NESDR SMArt v5, on a battery-powered Waveshare 4-port hub. Their USB bandwidth and power on each board are Unverified, and the power and runtime figures here leave them out.
-- Seller pages on 2026-12-07: SparkFun's CM5104064 and MAX-M10S breakout show backorder. Seeed lists the CM5104016 at $143 but marks it Discontinued with no buy button, so it cannot be ordered there. Protectli shows the VP2430e on backorder with no expected date (it showed 2026-12-22 on 2026-11-30). The NanoPC-T6 LTS shows in stock. DigiKey shows the GW11048-2 kit in stock at $974, up from $940.
+- Seller pages on 2026-12-14: SparkFun's CM5104064 and MAX-M10S breakout show backorder. Seeed lists the CM5104016 at $143 but marks it Discontinued with no buy button, so it cannot be ordered there. Protectli shows the VP2430e on backorder at $479, up from $419, with no expected date (it showed 2026-12-22 on 2026-11-30). The NanoPC-T6 LTS shows in stock. DigiKey shows the GW11048-2 kit in stock at $974, up from $940.
