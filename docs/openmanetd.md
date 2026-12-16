@@ -29,7 +29,7 @@ The daemon uses a YAML configuration file located at `/etc/openmanetd/config.yml
 
 ### Configuration Structure
 
-Below is the **default** `config.yml` with all available options:
+This excerpt shows GNSS configuration. See [voice setup](./comms/setup) and [BLOS](./blos) for additional sections.
 
 ```yaml
 # Log level: "debug", "info", "warn", "error" (default: "info")
@@ -37,7 +37,7 @@ logLevel: info
 
 # GNSS/GPS configuration
 gnss:
-  # Enable GNSS functionality (default: false)
+  # Enable GNSS functionality
   enable: true
 
   # Position source: "internal" or "external_cot"
@@ -45,9 +45,9 @@ gnss:
 
   # External GNSS source configuration
   sendAsExternalGNSSSource:
-    # Send position as NMEA sentences (default: false)
+    # Send position as NMEA sentences
     sendAsNMEA: true
-    # Send position as Cursor-on-Target (CoT) (default: false)
+    # Send position as Cursor-on-Target (CoT)
     sendAsCoT: true
 
 ```
@@ -410,7 +410,7 @@ gpsmon
 **Solutions**:
 - Verify gpsd is running and has GPS fix
 - Check gpsd socket connection
-- See [GNSS Documentation](gnss.md) for GPS troubleshooting
+- See [GNSS Documentation](gnss) for GPS troubleshooting
 
 ### Debug Mode
 
@@ -441,10 +441,10 @@ curl http://127.0.0.1:8087/openmanet.service.v1.StatusService/GetServiceStatus
 
 ## See Also
 
-- [GNSS/GPS Configuration](gnss.md) - GPS integration details
-- [Networking](networking.md) - Mesh networking setup
-- [Hardware](hardware.md) - Supported hardware platforms
-- [Initial Setup](initial-setup.md) - Device configuration guide
+- [GNSS/GPS Configuration](gnss) - GPS integration details
+- [Networking](networking) - Mesh networking setup
+- [Hardware](hardware) - Supported hardware platforms
+- [Initial Setup](initial-setup) - Device configuration guide
 
 ## External Resources
 

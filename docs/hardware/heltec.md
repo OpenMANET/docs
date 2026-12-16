@@ -49,6 +49,8 @@ The HT-HD01 V2 requires the board-specific calibration file `bcf_HD01_v2.bin` fo
 
 ### Default Configuration
 
+Match the HaLow channel and width to your peers during [initial setup](../initial-setup.html). The onboard 2.4 GHz radio uses 802.11n and cannot provide an 802.11ax link.
+
 | Setting | Value |
 |---------|-------|
 | HaLow Channel | 28 (916 MHz, 8 MHz BW) |
@@ -64,6 +66,6 @@ The HT-HD01 V2 requires the board-specific calibration file `bcf_HD01_v2.bin` fo
 - Only the HT-HD01 V2 is supported. The HT-HD01 V1 is not supported.
 - The 2.4 GHz radio operates in AP mode only.
 - Ethernet port is 100 Mbps (no gigabit).
-- CPU performance is bad to the point where is affects webui load times.
+- The Web UI can load slowly on this single-core device.
 
 ---

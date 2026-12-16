@@ -9,7 +9,7 @@ description: Supported Raspberry Pi models, recommended parts, interface types, 
 
 # Raspberry Pi
 
-OpenMANET is designed for Raspberry Pi–based devices running OpenWrt, using Wi‑Fi HaLow boards from Morse Micro (MM6108/MM8108).
+This guide covers Raspberry Pi builds of OpenMANET using Wi‑Fi HaLow boards from Morse Micro (MM6108/MM8108).
 
 {: .note }
 Choose one HaLow radio path: either the Seeed Wio-WM6108 card over SPI, or a Gateworks MM8108 card over USB. Do not buy both radio cards for the same node. The Seeed WM1302 Pi HAT can serve as the carrier for either path when the MM8108 is installed through a USB-capable adapter. For new Raspberry Pi 4 and CM4 builds, MM8108 provides higher peak throughput and improved receive sensitivity; the MM6108 SPI path supports the broader range of Raspberry Pi models.
