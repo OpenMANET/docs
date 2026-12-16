@@ -35,7 +35,7 @@ This page walks you through downloading, flashing, and configuring the OpenMANET
    If your computer is connected to WiFi, you can plug the RPi into your Ethernet adapter and still stay connected to the internet at the same time.  
    *Note: after running the initial wizard, you will use the password you set.*
 
-   **Wi-Fi option for fresh 1.9.0-dev Pi images** — On a Pi 3, Zero 2 W, Pi 4 or CM4 with available onboard Wi-Fi, disconnect Ethernet before boot. Join `OpenMANETSetup` with `Password1` and open [LuCI](http://10.41.254.1). Applying the HaLow or Mesh wizard removes the setup hotspot. If you configure manually, change its password or disable it. Use Ethernet if the HaLow SDIO interface occupies the onboard Wi-Fi bus.
+   **Wi-Fi option for fresh 1.9.0 Pi images** — On a Pi 3, Zero 2 W, Pi 4 or CM4 with available onboard Wi-Fi, disconnect Ethernet before boot. Join `OpenMANETSetup` with `Password1` and open [LuCI](http://10.41.254.1). Applying the HaLow or Mesh wizard removes the setup hotspot. If you configure manually, change its password or disable it. Use Ethernet if the HaLow SDIO interface occupies the onboard Wi-Fi bus.
 
 4. **Initial configuration**  
    Follow the wizard to configure the node type (mesh gate vs mesh point) and your radio settings.

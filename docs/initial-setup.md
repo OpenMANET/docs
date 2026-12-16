@@ -10,7 +10,7 @@ description: Step-by-step setup guides for all supported OpenMANET devices.
 
 Select your device platform below for a step-by-step guide to downloading, flashing, and configuring OpenMANET.
 
-For initial HaLow setup, use a fixed channel and matching channel width on all peers. Start with 2 or 4 MHz where available. Configure the second mesh radio separately on [dual-radio nodes](./networking#how-the-radios-work-together).
+Set up HaLow on every node before adding an optional 802.11ax mesh link. Use a fixed channel and matching channel width on all peers. Start with 2 or 4 MHz where available. Configure the second mesh radio separately on [dual-radio nodes](./networking#how-the-radios-work-together).
 
 | Device | Guide |
 |--------|-------|

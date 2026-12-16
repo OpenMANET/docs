@@ -2,7 +2,12 @@
 
 **OpenMANET** turns supported OpenWrt devices into a mobile ad hoc network (MANET). Phones, tablets and computers connect over local Wi-Fi or Ethernet to share voice, maps and video without an internet connection.
 
-Nodes can use Wi-Fi HaLow (802.11ah), Wi-Fi 6 (802.11ax), or both. On a dual-radio node, batman-adv can bond the two mesh interfaces into one network. A HaLow-only node can reach a Wi-Fi 6 peer through that dual-radio node.
+**Every OpenMANET mesh node requires Wi-Fi HaLow (802.11ah).** OpenMANET supports two radio configurations.
+
+- **HaLow only** uses HaLow for all wireless mesh links.
+- **HaLow + Wi-Fi 6 (802.11ax)** adds a second mesh link between compatible dual-radio nodes. batman-adv bonds both interfaces into one mesh.
+
+OpenMANET does not support 802.11ax-only mesh nodes.
 
 Hardware includes Raspberry Pi boards, Gateworks Venice, HaLowLink 2 and Heltec HT-HD01 V2. Radio options depend on the board and firmware image.
 

@@ -13,7 +13,7 @@ Choose the board first, then check how the radio connects. A mini-PCIe slot can 
 
 ## Dual-radio nodes
 
-A dual-radio node with an MM8108 and MT7915 can relay between HaLow and Wi-Fi 6. Gateworks Venice 7200 and 7500 also have slots for two radios. Check the [Venice card list](./hardware/venice) and [how the radios work together](./networking#how-the-radios-work-together). A client hotspot alone does not add a mesh link.
+Start with a HaLow radio on every node. For example, two nodes equipped with MM8108 HaLow radios can each add an MT7915 for a second mesh link over Wi-Fi 6. Gateworks Venice 7200 and 7500 also have slots for two radios. Check the [Venice card list](./hardware/venice) and [how the radios work together](./networking#how-the-radios-work-together). A client hotspot alone does not add a mesh link.
 
 ## Supported Single-Board Computers
 
@@ -51,7 +51,7 @@ Choose either an MM6108 radio or an MM8108 radio for a node; the cards are alter
 
 ## MT7915 mesh options
 
-On 1.9.0-dev, start with a working 20 MHz mesh link. To test explicit single-user transmit beamforming, uncomment `options mt7915e mesh_su_txbf=1` in `/etc/modules.conf` on both MT7915 peers and reboot them. Comment the line again and reboot to return to the default. Keep another management path available while changing the radio.
+On 1.9.0, verify HaLow connectivity first, then establish a 20 MHz link between the secondary MT7915 radios. To test explicit single-user transmit beamforming, uncomment `options mt7915e mesh_su_txbf=1` in `/etc/modules.conf` on both MT7915 peers and reboot them. Comment the line again and reboot to return to the default. Keep another management path available while changing the radio.
 
 HE Extended Range SU (`mesh_er_su`) is a separate 2.4 GHz HE20 transmission mode. Enabling beamforming does not enable it. Neither option applies to HaLow.
 

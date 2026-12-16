@@ -58,7 +58,7 @@ After attaching a camera and rebooting, you can resynchronize the services manua
 
 ## Video transport
 
-On 1.9.0-dev camera builds, open **Settings → Video** to select SRT or RTSP for playback. Check that the viewer supports the selected transport. Use adaptive bitrate to adjust the stream to the available mesh path. If video competes with voice, compare the same call with the stream stopped and then with a lower bitrate.
+On 1.9.0 camera builds, open **Settings → Video** to select SRT or RTSP for playback. Check that the viewer supports the selected transport. Use adaptive bitrate to adjust the stream to the available mesh path. If video competes with voice, compare the same call with the stream stopped and then with a lower bitrate.
 
 ## RTSP Stream
 

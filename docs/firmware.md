@@ -12,10 +12,10 @@ Firmware images are published on GitHub: [OpenMANET Firmware Releases](https://g
 
 Match the image to the board and radio before flashing. For HaLowLink 2, Heltec HT-HD01 V2 and Gateworks Venice, use the dedicated board image and [platform instructions](./initial-setup.html).
 
-## What’s new in 1.9.0-dev
-{: #development-snapshot }
+## What’s new in 1.9.0
+{: #release-190 }
 
-These changes are in **1.9.0-dev** since 1.8.1. A development image includes only the changes available when it was built. Check the [firmware](https://github.com/OpenMANET/firmware/tree/1.9.0-dev) and [package feed](https://github.com/OpenMANET/packages/tree/1.9.0-dev) for build details.
+OpenMANET 1.9.0 supports HaLow alone or HaLow with an additional 802.11ax mesh radio. The table summarizes changes since 1.8.1. Feature availability depends on the board and image.
 
 | Area | What changed |
 |---|---|
@@ -26,7 +26,7 @@ These changes are in **1.9.0-dev** since 1.8.1. A development image includes onl
 | Voice | Supported images add [BTECH BS-22 Bluetooth PTT](./comms/setup#bs22). New configurations mark outgoing voice with [CS6](./comms#voice-priority). |
 | Video | [Camera settings](./hardware/cameras#video-transport) add SRT and adaptive bitrate alongside RTSP. |
 
-### Pending changes for 1.9.0-dev
+### Pending changes for 1.9.0
 
 These changes are under review. Check your build before relying on them.
 

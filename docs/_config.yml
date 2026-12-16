@@ -7,7 +7,7 @@
 title: OpenMANET
 email: info@openmanet.net
 description: >-
-  OpenMANET connects OpenWrt nodes over Wi-Fi HaLow (802.11ah) and Wi-Fi 6 (802.11ax) mesh links using batman-adv.
+  OpenMANET requires Wi-Fi HaLow (802.11ah) on every mesh node. Supported nodes can add Wi-Fi 6 (802.11ax) through batman-adv.
 
 # If you publish under a custom domain or project pages, set these:
 # For a custom domain: url: "https://openmanet.net" and baseurl: ""

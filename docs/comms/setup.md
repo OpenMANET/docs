@@ -21,7 +21,7 @@ Before enabling comms, make sure:
 Pick the control source that matches how you want to key the mic:
 
 - **`openvlm`** *(default)* — You have an OpenVLM USB HID dongle with a physical PTT button. Hold-to-talk on GPIO3.
-- **`bs22`** — BTECH BS-22 Bluetooth audio and PTT on supported 1.9.0-dev builds.
+- **`bs22`** — BTECH BS-22 Bluetooth audio and PTT on supported 1.9.0 builds.
 - **`web`** — The node has no sound card, or you just want to PTT from the browser.
 
 ---

@@ -3,14 +3,19 @@ layout: home
 title: OpenMANET
 nav_order: 1
 permalink: /
-description: OpenMANET connects OpenWrt nodes over Wi-Fi HaLow (802.11ah) and Wi-Fi 6 (802.11ax) mesh links using batman-adv.
+description: OpenMANET requires Wi-Fi HaLow (802.11ah) on every mesh node. Supported nodes can add Wi-Fi 6 (802.11ax) through batman-adv.
 ---
 
 # OpenMANET
 
 **OpenMANET** turns supported OpenWrt devices into a mobile ad hoc network (MANET). Phones, tablets and computers connect over local Wi-Fi or Ethernet to share voice, maps and video without an internet connection.
 
-Nodes can use Wi-Fi HaLow (802.11ah), Wi-Fi 6 (802.11ax), or both. On a dual-radio node, batman-adv can bond the two mesh interfaces into one network. A HaLow-only node can reach a Wi-Fi 6 peer through that dual-radio node.
+**Every OpenMANET mesh node requires Wi-Fi HaLow (802.11ah).** OpenMANET supports two radio configurations.
+
+- **HaLow only** uses HaLow for all wireless mesh links.
+- **HaLow + Wi-Fi 6 (802.11ax)** adds a second mesh link between compatible dual-radio nodes. batman-adv bonds both interfaces into one mesh.
+
+OpenMANET does not support 802.11ax-only mesh nodes.
 
 ## Start here
 
@@ -18,7 +23,7 @@ Nodes can use Wi-Fi HaLow (802.11ah), Wi-Fi 6 (802.11ax), or both. On a dual-rad
 2. [Set up each node](./initial-setup.html) and [check the mesh path](./networking#how-the-radios-work-together).
 3. Open the [Web UI](./web-ui) to configure [push-to-talk voice](./comms), [position sharing](./gnss) or a [camera](./hardware/cameras).
 
-For changes since 1.8.1, see [What's new in 1.9.0-dev](./firmware#development-snapshot).
+For changes since 1.8.1, see [What's new in 1.9.0](./firmware#release-190).
 
 ## Features by platform
 

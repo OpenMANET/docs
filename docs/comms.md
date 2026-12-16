@@ -34,14 +34,14 @@ Comms is the OpenMANET push-to-talk (PTT) voice subsystem. It runs as part of `o
 
 ## Voice priority
 
-Fresh 1.9.0-dev configurations set `comms.dscp` to `48` (CS6) for outgoing voice traffic. Check `/etc/openmanetd/config.yml` after upgrading with settings preserved. This setting applies to the daemon's senders. A phone running an ATAK plugin controls its own marking. Priority cannot recover packets lost on a weak link.
+Fresh 1.9.0 configurations set `comms.dscp` to `48` (CS6) for outgoing voice traffic. Check `/etc/openmanetd/config.yml` after upgrading with settings preserved. This setting applies to the daemon's senders. A phone running an ATAK plugin controls its own marking. Priority cannot recover packets lost on a weak link.
 
 ## Control sources
 
 Select a PTT source with `comms.controlSource`. Options depend on the image and attached devices.
 
 - **`openvlm`** *(default)* — OpenVLM USB HID dongle. GPIO3 on the dongle is the PTT button: press → `PTTDown`, release → `PTTUp` (hold-to-talk). VOL+ / VOL− buttons on the dongle also drive the system ALSA mixer via a built-in `alsa.Controller` aux event handler.
-- **`bs22`** — BTECH BS-22 Bluetooth audio and PTT on supported 1.9.0-dev builds.
+- **`bs22`** — BTECH BS-22 Bluetooth audio and PTT on supported 1.9.0 builds.
 - **`web`** — Browser-driven PTT. The browser owns audio I/O and the malgo audio backend is bypassed entirely, so this mode works on nodes with no sound card.
 
 ---

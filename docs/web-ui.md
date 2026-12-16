@@ -168,7 +168,7 @@ The Settings area replaces the parts of LuCI most operators actually touch. It's
 
 ### HaLow link distance
 
-In 1.9.0-dev, open **Settings → Wireless** and find **Link distance (meters)** on a HaLow radio that exposes ACK adjustment. Use the longest planned distance between two neighboring radios. For a route with a 2 km hop and a 5 km hop, enter `5000` on all three radios. The default is 6,000 m (100 µs). Save and reconnect if wireless restarts.
+In 1.9.0, open **Settings → Wireless** and find **Link distance (meters)** on a HaLow radio that exposes ACK adjustment. Use the longest planned distance between two neighboring radios. For a route with a 2 km hop and a 5 km hop, enter `5000` on all three radios. The default is 6,000 m (100 µs). Save and reconnect if wireless restarts.
 
 The adjustment gives the radio time to receive an acknowledgment. It cannot improve a weak signal or add acknowledgments to flooded broadcasts.
 
