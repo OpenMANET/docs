@@ -108,7 +108,7 @@ The node data worker checks position validity before including position data and
 
 ### Camera Sensor CoT
 
-On Raspberry Pi nodes with a detected camera, a valid position allows `openmanetd` to place the camera on the ATAK map. That position can come from either the internal GPS receiver or the external CoT source. The node sends a linked camera video event and Sensor CoT event to the ATAK SA multicast address at `239.2.3.1:6969`. The advertised video URL uses the node's OpenMANET address and the MediaMTX RTSP path `rtsp://<node-ip>:554/rpicamera`.
+On Raspberry Pi nodes with a detected camera, a valid position allows `openmanetd` to place the camera on the ATAK map. That position can come from either the internal GPS receiver or the external CoT source. The node sends a linked camera video event and Sensor CoT event to the ATAK SA multicast address at `239.2.3.1:6969`. The advertised video URL uses the node's OpenMANET address and the [selected video transport](./hardware/cameras#video-transport). For RTSP, the default URL is `rtsp://<node-ip>:554/rpicamera`.
 
 Both the camera and a valid position are required. A camera can still provide RTSP video without a position, but it will not appear as a positioned sensor in ATAK. See [Camera Support](./hardware/cameras) for supported sensors and troubleshooting.
 

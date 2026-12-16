@@ -12,7 +12,11 @@ This page covers quick checks for common issues and the recommended “reset” 
 
 ---
 
-## Don’t Hand-Tune Settings (Reset Instead)
+## Check the path before resetting
+
+A phone can join the hotspot while the mesh radio has no neighbors. Check [BATMAN interfaces and peers](./networking#how-the-radios-work-together) before changing the configuration. On a dual-radio relay, verify each side of the route separately. For voice, check reception at each listener and compare with video stopped.
+
+## Resetting an SD card installation
 
 If something feels off after setup (odd addressing, multicast issues, services not coming up, etc.), the fastest path is usually to **start over clean** rather than changing settings outside the wizard.
 
@@ -52,5 +56,5 @@ If you see weird behavior:
 
 ## Quick Mesh Sanity Checks
 
-- If your end user device gets a `10.41.x.x` IP, it is on the mesh.
+- A `10.41.x.x` lease confirms local addressing. Check a remote node to verify mesh connectivity.
 - After running the wizard, the node will reboot after address/DHCP reservation; reconnect or renew DHCP on your end user device if needed.

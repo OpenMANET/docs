@@ -1,6 +1,10 @@
 # OpenMANET
 
-**OpenMANET** is a Raspberry Pi–based MANET (Mobile Ad-Hoc Network) radio built on **Wi-Fi HaLow (802.11ah)**. Designed around **Raspberry Pi HATs** and OpenWrt, it supports **802.11s** mesh + **batman-adv**, GPS-driven range testing, and a PTT app, aiming for a rugged, field-ready kit. The project currently targets the **Seeed HaLow** HAT; support for other devices will be added over time. A different BCF raises TX power to ~27 dBm versus Seeed defaults.
+**OpenMANET** turns supported OpenWrt devices into a mobile ad hoc network (MANET). Phones, tablets and computers connect over local Wi-Fi or Ethernet to share voice, maps and video without an internet connection.
+
+Nodes can use Wi-Fi HaLow (802.11ah), Wi-Fi 6 (802.11ax), or both. On a dual-radio node, batman-adv can bond the two mesh interfaces into one network. A HaLow-only node can reach a Wi-Fi 6 peer through that dual-radio node.
+
+Hardware includes Raspberry Pi boards, Gateworks Venice, HaLowLink 2 and Heltec HT-HD01 V2. Radio options depend on the board and firmware image.
 
 ## Website & Docs
 - 🌐 Website: **[openmanet.net](https://openmanet.net/)**

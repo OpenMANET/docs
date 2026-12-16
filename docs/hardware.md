@@ -9,9 +9,11 @@ description: Overview of all supported hardware for OpenMANET nodes.
 
 # Hardware
 
-OpenMANET runs on Raspberry Pi–based devices paired with Wi‑Fi HaLow (802.11ah) boards from Morse Micro. The tables below provide a quick reference to every supported platform. For detailed setup, parts lists, and build-specific guidance, see the sub-pages.
+Choose the board first, then check how the radio connects. A mini-PCIe slot can carry USB, PCIe or both depending on the carrier. An MM8108 USB radio needs USB data lines. An MT7915 PCIe card needs a PCIe connection.
 
----
+## Dual-radio nodes
+
+A dual-radio node with an MM8108 and MT7915 can relay between HaLow and Wi-Fi 6. Gateworks Venice 7200 and 7500 also have slots for two radios. Check the [Venice card list](./hardware/venice) and [how the radios work together](./networking#how-the-radios-work-together). A client hotspot alone does not add a mesh link.
 
 ## Supported Single-Board Computers
 
@@ -47,6 +49,12 @@ Choose either an MM6108 radio or an MM8108 radio for a node; the cards are alter
 | SDIO | Higher | ❌ Conflicts with HaLow bus | Silex, Alfa |
 | USB | Higher | N/A | Gateworks GW16167 & GW16170 |
 
+## MT7915 mesh options
+
+On 1.9.0-dev, start with a working 20 MHz mesh link. To test explicit single-user transmit beamforming, uncomment `options mt7915e mesh_su_txbf=1` in `/etc/modules.conf` on both MT7915 peers and reboot them. Comment the line again and reboot to return to the default. Keep another management path available while changing the radio.
+
+HE Extended Range SU (`mesh_er_su`) is a separate 2.4 GHz HE20 transmission mode. Enabling beamforming does not enable it. Neither option applies to HaLow.
+
 ## Supported Cameras
 
 Raspberry Pi firmware images support CSI cameras through libcamera and MediaMTX. The tested module is the [Arducam 8 MP IMX219 Camera Module V2-compatible camera](https://www.amazon.com/dp/B083BHJZ16). Drivers are also included for Raspberry Pi Camera Modules 1, 2, and 3 (OV5647, IMX219, and IMX708), plus the IMX477-based Raspberry Pi High Quality Camera.
@@ -61,7 +69,7 @@ Camera services start only when `cam -l` detects a compatible sensor. See [Camer
 |------|-------|
 | [WaveShare UPS HAT D (21700)](https://www.waveshare.com/ups-hat-d.htm) | Battery-backed power for field use |
 | [Panda PAU06 USB Wi-Fi Adapter](https://www.amazon.com/dp/B00762YNMG) | Secondary Wi‑Fi interface (drivers included) |
-| [USB GPS Receiver (u-blox)](https://www.amazon.com/dp/B01MTU9KTF) | Required for GNSS/range-testing features |
+| [USB GPS Receiver (u-blox)](https://www.amazon.com/dp/B01MTU9KTF) | Optional local position source. See [GNSS](./gnss) for ATAK position input. |
 | [Arducam 8 MP IMX219 Camera](https://www.amazon.com/dp/B083BHJZ16) | Tested CSI camera; provides RTSP video and ATAK Sensor CoT on Raspberry Pi nodes |
 | [21700 Rechargeable Batteries](https://www.amazon.com/dp/B0D3GX96H6) | For use with WaveShare UPS HAT D |
 
@@ -75,4 +83,4 @@ Camera services start only when `cam -l` detects a compatible sensor. See [Camer
 | [Cameras](./hardware/cameras) | Supported CSI cameras, MediaMTX RTSP streaming, and ATAK Sensor CoT integration |
 | [HaLowLink2](./hardware/halowlink2) | HaLowLink2-specific hardware notes |
 | [Heltec](./hardware/heltec) | Heltec hardware support |
-| [Gateworks Venice](./hardware/venic) | Gateworks Venice hardware support |
+| [Gateworks Venice](./hardware/venice) | Gateworks Venice hardware support |

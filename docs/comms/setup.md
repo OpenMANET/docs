@@ -11,7 +11,7 @@ description: Enable push-to-talk comms on an OpenMANET node — config keys, con
 
 Before enabling comms, make sure:
 
-- [`openmanetd`](../openmanetd.md) is installed and running on the node.
+- [`openmanetd`](../openmanetd) is installed and running on the node.
 - For hardware control sources (`openvlm`, `nanoptt`), the audio device and PTT source are physically attached before you start the daemon. Web mode (`web`) has no hardware requirement.
 
 ---
@@ -21,6 +21,7 @@ Before enabling comms, make sure:
 Pick the control source that matches how you want to key the mic:
 
 - **`openvlm`** *(default)* — You have an OpenVLM USB HID dongle with a physical PTT button. Hold-to-talk on GPIO3.
+- **`bs22`** — BTECH BS-22 Bluetooth audio and PTT on supported 1.9.0-dev builds.
 - **`web`** — The node has no sound card, or you just want to PTT from the browser.
 
 ---
@@ -28,7 +29,7 @@ Pick the control source that matches how you want to key the mic:
 ## 3. Minimal working config
 
 ### Web UI
-- Visit the new web ui at http://<node ip>:8080
+- Open `https://<node-ip>:8081` for browser microphone access
 - Log in with the same credentials you use on the OpenWRT interface
 - Navigate to the settings page
 - Toggle the Comms Radio to Enabled
@@ -37,12 +38,13 @@ Pick the control source that matches how you want to key the mic:
 
 
 ### Config File
-Add a `comms:` block to `/etc/openmanet-comms/config.yml`:
+Edit the existing `comms:` block in `/etc/openmanetd/config.yml`.
 
 ```yaml
 comms:
   enable: true
-  controlSource: openvlm     # openvlm | roip | web | nanoptt
+  controlSource: openvlm
+  dscp: 48
   debug: false             # Debug-level logging while you're bringing the node up
 ```
 
@@ -71,6 +73,12 @@ On first startup **only the first talk group** is send/receive-enabled. If you'v
 3. With `debug: true`, the daemon logs the enumerated input devices so you can confirm the dongle was found.
 4. Hold the dongle's PTT button to transmit. The button maps to GPIO3 (IR1 bit 2) in the HID report: **press** emits `PTTDown`, **release** emits `PTTUp`. This is hold-to-talk.
 
+
+### BS22
+
+1. Open **Settings → Bluetooth**. Turn on the BS-22 and quickly double-press its side key to enter pairing mode.
+2. Select **Start Bluetooth setup**, choose your PTT and wait for **Connected**.
+3. Select **BTECH BS-22 (native Bluetooth)** as the control source, enable comms and save. Check transmit and receive with a second node on the same talk group.
 
 ### `web`
 

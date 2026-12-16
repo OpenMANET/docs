@@ -10,7 +10,7 @@ description: Browser-based management and operations interface for OpenMANET nod
 
 The OpenMANET Web UI is the primary browser-based interface for managing a node and operating it in the field. It's served by `openmanetd` on every node and replaces the need to dig into LuCI or the shell for the vast majority of day-to-day tasks: first-boot provisioning, push-to-talk voice, mesh topology inspection, GPS, BLOS configuration, hostname / wireless / network changes, firmware upgrades, and live log inspection.
 
-The UI is a React single-page app embedded directly in the `openmanetd` binary. It talks to the daemon over [Connect RPC](./openmanetd/protobuf-api.md), so anything the Web UI can do, an external tool can do too — the Web UI just happens to be the most convenient client.
+The UI is a React single-page app embedded directly in the `openmanetd` binary. It talks to the daemon over [Connect RPC](./openmanetd/protobuf-api), so anything the Web UI can do, an external tool can do too — the Web UI just happens to be the most convenient client.
 
 **The new WebUI should be considered experimental**
 Over time as we get to feature parity with what we want from the OpenWRT interface, the new UI will become the primary way to configure and manage your OpenMANET node.
@@ -81,7 +81,7 @@ PTT latency intentionally lives on the [Comms](#comms) page, and the full topolo
 
 The Comms page is the operational view for voice on the mesh. It mirrors the [Comms (Push-to-Talk)](./comms) subsystem and gives every browser-connected operator a fully working PTT terminal — even on nodes with no sound card (set `comms.controlSource: web`).
 
-** To use the WebUI you must login to the WebUI with HTTPS on port 8081 and accept the self-signed cert.  This is required to be able to access your microphone in the browser **
+**For browser PTT, open `https://<node-ip>:8081` and grant microphone access.**
 
 Highlights:
 
@@ -159,16 +159,24 @@ The Settings area replaces the parts of LuCI most operators actually touch. It's
 |-----|---------|
 | **General** | Hostname, comms enable/control source/debug, openmanetd restart, password change, Whisper model manager, raw YAML view |
 | **Wireless** | HaLow + 2.4/5 GHz radio settings: SSID, channel, TX power, country code |
+| **Bluetooth** | Pair a BTECH BS-22 on supported nodes |
+| **Video** | Select SRT or RTSP playback and manage bitrate on camera builds |
 | **Network** | LAN/DHCP, gateway-mode WAN, static routes |
 | **Firmware** | View current image, upload a new firmware image, schedule reboot |
 | **Terminal** | In-browser shell to the node — handy for nodes you can't reach over SSH |
 | **Logs** | Live tail of `openmanetd` and system logs with filter / search |
 
+### HaLow link distance
+
+In 1.9.0-dev, open **Settings → Wireless** and find **Link distance (meters)** on a HaLow radio that exposes ACK adjustment. Use the longest planned distance between two neighboring radios. For a route with a 2 km hop and a 5 km hop, enter `5000` on all three radios. The default is 6,000 m (100 µs). Save and reconnect if wireless restarts.
+
+The adjustment gives the radio time to receive an acknowledgment. It cannot improve a weak signal or add acknowledgments to flooded broadcasts.
+
 ### General tab details
 
 - **Hostname** — changes the system hostname; `<hostname>.local` mDNS follows.
 - **Comms Radio** — toggles `comms.enable`. Disabling stops PTT entirely.
-- **Control Source** — `web` (browser), `openvlm` (USB HID dongle), `nanoptt` (evdev key input). See [Comms control sources](./comms#control-sources) for details.
+- **Control Source** — `web` (browser), `openvlm` (USB HID dongle), `nanoptt` (evdev key input), `bs22` (Bluetooth). See [Comms control sources](./comms#control-sources) for details.
 - **Debug Mode** — sets `comms.debug` for verbose comms logging.
 - **Service Control** — **Restart openmanetd**. Useful after editing config from the shell or when comms / BLOS need a clean reset.
 - **Password** — change the Web UI / system password.

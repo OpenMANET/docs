@@ -1,4 +1,4 @@
-# Welcome to Jekyll!
+# OpenMANET documentation
 #
 # This config file sets site-wide values (title, email, description, etc.).
 # Restart `bundle exec jekyll serve` after changing this file.
@@ -7,10 +7,7 @@
 title: OpenMANET
 email: info@openmanet.net
 description: >-
-  OpenMANET is a Raspberry Pi–based MANET radio built on Wi-Fi HaLow (802.11ah).
-  Designed around Morse Micro HATs/SDIO boards and OpenWrt, it supports 802.11s
-  + batman-adv, GPSD-driven range tests, and a PTT app—aiming for a rugged,
-  field-ready kit. A custom BCF enables ~27 dBm TX power vs Seeed defaults.
+  OpenMANET connects OpenWrt nodes over Wi-Fi HaLow (802.11ah) and Wi-Fi 6 (802.11ax) mesh links using batman-adv.
 
 # If you publish under a custom domain or project pages, set these:
 # For a custom domain: url: "https://openmanet.net" and baseurl: ""

@@ -7,7 +7,7 @@ description: Field test results of Wi-Fi HaLow (802.11ah) mesh networking with R
 
 # Wi-Fi HaLow Range Testing — Pulpit Rock, Colorado Springs
 
-This round of testing went pretty well overall. The setup was running on a **2 MHz channel (42 @ 923 MHz)** with just **two nodes** in the 802.11s mesh. Speeds were tested using the Google Speed Test app on my iPhone (should’ve used `iperf3`—next time).  
+These historical HaLow measurements include the internet uplink. They do not measure a bonded path or isolate mesh throughput. The setup was running on a **2 MHz channel (42 @ 923 MHz)** with just **two nodes** in the 802.11s mesh. Speeds were tested using the Google Speed Test app on my iPhone (should’ve used `iperf3`—next time).
 
 - **Local test (within 15 ft):** 4.03 / 4.27 Mbps  
 - **With a 3rd node added:** 2.00 / 4.06 Mbps  

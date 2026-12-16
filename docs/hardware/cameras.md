@@ -9,7 +9,7 @@ description: Raspberry Pi camera support, MediaMTX RTSP streaming, and ATAK Sens
 
 # Cameras
 
-OpenMANET supports Raspberry Pi CSI cameras on its Raspberry Pi 4/CM4, Raspberry Pi 3B, and Raspberry Pi Zero 2 W images. When a compatible camera is connected, the node automatically provides an RTSP stream through MediaMTX. If the node also has a valid position, `openmanetd` advertises the camera to ATAK with Cursor-on-Target (CoT) messages.
+OpenMANET supports Raspberry Pi CSI cameras on its Raspberry Pi 4/CM4, Raspberry Pi 3B, and Raspberry Pi Zero 2 W images. When a compatible camera is connected, the node starts MediaMTX. If the node also has a valid position, `openmanetd` advertises the camera to ATAK with Cursor-on-Target (CoT) messages.
 
 ## Supported Cameras
 
@@ -56,6 +56,10 @@ After attaching a camera and rebooting, you can resynchronize the services manua
 /etc/init.d/rpi-camera-services restart
 ```
 
+## Video transport
+
+On 1.9.0-dev camera builds, open **Settings → Video** to select SRT or RTSP for playback. Check that the viewer supports the selected transport. Use adaptive bitrate to adjust the stream to the available mesh path. If video competes with voice, compare the same call with the stream stopped and then with a lower bitrate.
+
 ## RTSP Stream
 
 MediaMTX listens for RTSP clients on port `554`. OpenMANET uses the IPv4 address assigned to the `ahwlan` network, normally the `br-ahwlan` bridge, and publishes the camera at this address:
@@ -89,7 +93,7 @@ Camera advertisement in ATAK requires all of the following:
 - A valid position from either the internal GPS receiver or a directly connected ATAK EUD using the external CoT source
 - An IPv4 address on `br-ahwlan`
 
-When these conditions are met, `openmanetd` sends a camera video event and a linked Sensor CoT event to the ATAK Situational Awareness multicast group at `239.2.3.1:6969`. Updates are rate-limited to once every 30 seconds. The sensor appears in ATAK at the node's selected position, and its video entry points to the node's `/rpicamera` RTSP stream.
+When these conditions are met, `openmanetd` sends a camera video event and a linked Sensor CoT event to the ATAK Situational Awareness multicast group at `239.2.3.1:6969`. Updates are rate-limited to once every 30 seconds. The sensor appears in ATAK at the node's selected position, and its video entry points to the selected playback transport.
 
 If the camera works over RTSP but the selected source has no valid position, the camera CoT is not sent because there is nowhere to place the sensor marker. In internal mode, GPS must report `mode: 2` or `mode: 3`. A node without a receiver can instead select **External · EUD (ATAK) via CoT** on the Web UI GPS page.
 

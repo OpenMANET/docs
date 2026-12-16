@@ -3,63 +3,39 @@ layout: home
 title: OpenMANET
 nav_order: 1
 permalink: /
-description: Raspberry Pi–based MANET radio built on Wi-Fi HaLow (802.11ah) with 802.11s + batman-adv, GPS-driven range testing, and PTT support.
+description: OpenMANET connects OpenWrt nodes over Wi-Fi HaLow (802.11ah) and Wi-Fi 6 (802.11ax) mesh links using batman-adv.
 ---
 
-# OpenMANET Project
+# OpenMANET
 
-**OpenMANET** is a Raspberry Pi–based MANET (Mobile Ad-Hoc Network) radio built on **Wi-Fi HaLow (802.11ah)**.  
-It’s designed around Raspberry Pi HATs and currently built specifically for the Seeed HaLow board, with plans to add support for other devices later.
+**OpenMANET** turns supported OpenWrt devices into a mobile ad hoc network (MANET). Phones, tablets and computers connect over local Wi-Fi or Ethernet to share voice, maps and video without an internet connection.
 
----
+Nodes can use Wi-Fi HaLow (802.11ah), Wi-Fi 6 (802.11ax), or both. On a dual-radio node, batman-adv can bond the two mesh interfaces into one network. A HaLow-only node can reach a Wi-Fi 6 peer through that dual-radio node.
 
-## Description
-This project aims to provide a flexible HaLow mesh radio using Raspberry Pi hardware and HaLow HATs. A number of optional components are supported; current testing includes the WaveShare 1850 UPS for power and the Panda Wireless PAU06 USB Wi-Fi adapter (additional drivers are included but not yet fully tested).
+## Start here
 
-> Note: On SDIO-based HaLow builds, the onboard Wi‑Fi usually shares the SDIO bus and cannot be used. On SPI-based HaLow builds (for example Seeed boards), onboard Wi‑Fi works for client access (AP mode).
+1. [Choose hardware](./hardware) and [match the firmware](./firmware) to the board, radio and interface.
+2. [Set up each node](./initial-setup.html) and [check the mesh path](./networking#how-the-radios-work-together).
+3. Open the [Web UI](./web-ui) to configure [push-to-talk voice](./comms), [position sharing](./gnss) or a [camera](./hardware/cameras).
 
----
+For changes since 1.8.1, see [What's new in 1.9.0-dev](./firmware#development-snapshot).
 
-## Feature Matrix
+## Features by platform
 
-| Hardware    | Core Network | Camera | Comms | BLOS | New UI | Notes |
+| Hardware    | Core Network | Camera | Comms | BLOS | Web UI | Notes |
 |-------------|--------------|--------|-------|------|--------|-------|
-| Pi4         | ✅           | ✅     | ✅    | ✅   | ✅     | CSI camera support through libcamera and MediaMTX |
+| Pi 4         | ✅           | ✅     | ✅    | ✅   | ✅     | CSI camera support through libcamera and MediaMTX |
 | Venice      | ✅           | ❌     | ✅    | ✅   | ✅     |      |
-| Pi2W        | ✅           | ✅     | ❓    | ❓   | ✅     | Have not tested well for comms or BLOS |
-| Pi3B        | ✅           | ✅     | ❓    | ❓   | ✅     | Have not tested well for comms or BLOS |
-| HaLowLink2  | ✅           | ❌     | ❌    | ✅   | ✅     | OpenVLM Not Supported, Web Comms Supported |
+| Zero 2 W        | ✅           | ✅     | ❓    | ❓   | ✅     | Have not tested well for comms or BLOS |
+| Pi 3B        | ✅           | ✅     | ❓    | ❓   | ✅     | Have not tested well for comms or BLOS |
+| HaLowLink2  | ✅           | ❌     | Web only | ✅   | ✅     | No OpenVLM support |
 | HT-HD01V2   | ✅           | ❌     | ❌    | ❌   | ✅     | Comms and BLOS not supported |
 
-> Note: The HaLowLink2 and Heltec HT-HD01V2 are extremely storage limited.
-> HalowLink2 - Might be able to do WebUI Comms but poorly
-> HT-HD01V2 - USB-C is needed for power, cannot plugin the OpenVLM at the same time. Single slow CPU Core, so newer features may never work.
+> HaLowLink 2 and Heltec HT-HD01 V2 have limited storage. Check the features included in your image before choosing a node for voice or video.
 
----
+## Check your connection
 
-## Networking Model
-- The mesh exposes a flat `10.41.0.0/16` LAN to end users, even though BATMAN-V may send frames over multiple HaLow hops in the background.
-- A single Mesh Gate runs strictly in router mode and NATs the MANET into whatever uplink you connect it to, your upstream network stays separate.
-- Every mesh point keeps its own DHCP scope and unique 2.4/5 GHz SSID, so clients can join over Ethernet or Wi-Fi and still get a lease during disconnected operations.
-- HaLow radios should share the same SSID/password/channel settings so the mesh forms reliably.
-- mDNS (`hostname.local`) works across the mesh (on supported clients), so you can do `https://manet01.local` or `ssh root@manet01.local`.
-- If your end user device gets a `10.41.x.x` IP, it is on the mesh.
-
-This design is deliberately opinionated to reduce the amount of networking knowledge you need to bring a cluster online. See the dedicated [Networking](./networking) page for the full breakdown.
-
-See [Firmware & Releases](./firmware) for download guidance, naming conventions, and `1.6.x` release notes.
-
-Raspberry Pi builds also support compatible CSI cameras, MediaMTX RTSP streaming, and GPS-positioned camera markers in ATAK. See [Camera Support](./hardware/cameras).
-
-If you run into issues, start with [Troubleshooting](./troubleshooting) (including the recommended “wipe and re-flash” recovery path).
-
-
-## Advantages vs. the Seeed image
-- Different BCF radio file increases TX power (≈21 dBm → **27 dBm**)  
-- Newer build than the Seeed image 
-- Includes **802.11s** and **batman-adv** support  
-
----
+A `10.41.x.x` lease shows that your device has a local address. To check connectivity beyond your own node, open a second node by IP or hostname. See [Troubleshooting](./troubleshooting) if it is unreachable.
 
 ## 📡 Range Testing  
 Want to see how OpenMANET performs in the field?  

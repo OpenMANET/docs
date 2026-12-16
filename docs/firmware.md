@@ -10,7 +10,28 @@ description: Firmware download guidance, naming conventions, and notable changes
 
 Firmware images are published on GitHub: [OpenMANET Firmware Releases](https://github.com/OpenMANET/firmware/releases)
 
-This page covers how to choose the correct image and summarizes notable changes in the `1.6.x` line.
+Match the image to the board and radio before flashing. For HaLowLink 2, Heltec HT-HD01 V2 and Gateworks Venice, use the dedicated board image and [platform instructions](./initial-setup.html).
+
+## What’s new in 1.9.0-dev
+{: #development-snapshot }
+
+These changes are in **1.9.0-dev** since 1.8.1. A development image includes only the changes available when it was built. Check the [firmware](https://github.com/OpenMANET/firmware/tree/1.9.0-dev) and [package feed](https://github.com/OpenMANET/packages/tree/1.9.0-dev) for build details.
+
+| Area | What changed |
+|---|---|
+| First boot | Supported Raspberry Pi images offer [setup over Wi-Fi](./initial-setup/raspberry-pi). Raspberry Pi upgrades preserve configured Wi-Fi when you keep settings. |
+| HaLow | Morse Micro 2.2 drivers, 25 MHz Pi SPI, SDIO startup fixes, USB recovery fixes, TCP pacing and a multicast rate-control crash fix. [Wireless settings](./web-ui#halow-link-distance) now use the longest planned hop to set ACK timing. |
+| Mesh | batman-adv and batctl move to 2026.4. The LuCI wizard defaults to [classic multicast flooding](./networking#multicast-on-the-mesh). |
+| Wi-Fi 6 | MT7915 mesh peers can opt into single-user transmit beamforming. HE Extended Range SU is a separate option for 2.4 GHz HE20. See [MT7915 settings](./hardware#mt7915-mesh-options). |
+| Voice | Supported images add [BTECH BS-22 Bluetooth PTT](./comms/setup#bs22). New configurations mark outgoing voice with [CS6](./comms#voice-priority). |
+| Video | [Camera settings](./hardware/cameras#video-transport) add SRT and adaptive bitrate alongside RTSP. |
+
+### Pending changes for 1.9.0-dev
+
+These changes are under review. Check your build before relying on them.
+
+- [Firmware #116](https://github.com/OpenMANET/firmware/pull/116) would preserve explicit user priority 6 on qualifying BATMAN broadcasts in mac80211. The CS6 IP marking alone does not guarantee that wireless queue selection.
+- [Packages #68](https://github.com/OpenMANET/packages/pull/68) would keep native HaLow forwarding disabled where BATMAN handles forwarding, including on upgrades. Its [companion daemon change](https://github.com/OpenMANET/openmanetd/pull/243) covers saving radio settings. This leaves the multicast flooding policy unchanged.
 
 ---
 
@@ -46,7 +67,7 @@ Use this as a quick guide for the `rpiX` part of the filename:
 
 ---
 
-## Image Type: `sysupgrade`
+## Raspberry Pi SD card images
 
 OpenMANET release assets are published as `sysupgrade` images (for example: `...-squashfs-sysupgrade.img.gz`).
 
@@ -80,7 +101,7 @@ You can then install the package with `opkg install <package-name>` or through L
 
 ---
 
-## Notable Changes (1.6.x)
+## Historical changes (1.6.x)
 
 - OpenWrt `24.10` base
 - Linux kernel `6.6.138`
@@ -119,7 +140,7 @@ After the initial setup wizard, the node performs address/DHCP reservation and *
 ## Addressing Changes
 
 - Fresh flash default address: `10.41.254.1` (was `10.42.0.1` on older releases)
-- If your end user device gets a `10.41.x.x` IP, it is on the mesh
+- Verify a remote peer after obtaining a local `10.41.x.x` address
 - Mesh gateways will always be within `10.41.0.0/24`
 - Safe static ranges: `10.41.253.0/24` and `10.41.254.0/24` (auto addressing will not use these ranges)
 
@@ -127,19 +148,19 @@ After the post-wizard reboot, you may need to release/renew DHCP (or reconnect) 
 
 ---
 
-## `openmanetd` (Beta)
+## Node management
 
-`openmanetd` is a new binary that manages low level configurations on OpenMANET:
+The [openmanetd daemon](./openmanetd) manages node configuration and discovery.
 
 - Automatic static IP assignment and DHCP range reservation
 - Automatic gateway selection (matches gateway announcements with batman-adv best gateway)
-- Periodic node announcements for future features (GPS, signal quality, battery life, etc.)
+- Periodic node announcements for topology and position sharing
 
 ---
 
 ## Example Image Names (1.6.0)
 
-Always verify SHA256 checksums on the GitHub release page for the version you are installing. These examples reflect recent `1.6.0` assets:
+Always verify SHA256 checksums on the GitHub release page for the version you are installing. These examples are historical `1.6.0` assets:
 
 | Filename | SHA256 |
 |----------|--------|
