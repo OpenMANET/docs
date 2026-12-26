@@ -36,6 +36,8 @@ Comms is the OpenMANET push-to-talk (PTT) voice subsystem. It runs as part of `o
 
 Fresh 1.9.0 configurations set `comms.dscp` to `48` (CS6) for outgoing voice traffic. Check `/etc/openmanetd/config.yml` after upgrading with settings preserved. This setting applies to the daemon's senders. A phone running an ATAK plugin controls its own marking. Priority cannot recover packets lost on a weak link.
 
+On 1.9.0, mac80211 preserves explicit user priority 6 by default for qualifying BATMAN broadcasts on 802.11s links, including HaLow and secondary mesh radios. This normally places TID 6 in the QoS header and selects the voice access category. Qualification depends on the frame and its mapped priority. [Firmware #116](https://github.com/OpenMANET/firmware/pull/116)
+
 ## Control sources
 
 Select a PTT source with `comms.controlSource`. Options depend on the image and attached devices.

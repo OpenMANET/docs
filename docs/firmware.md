@@ -21,17 +21,11 @@ OpenMANET 1.9.0 supports HaLow alone or HaLow with an additional 802.11ax mesh r
 |---|---|
 | First boot | Supported Raspberry Pi images offer [setup over Wi-Fi](./initial-setup/raspberry-pi). Raspberry Pi upgrades preserve configured Wi-Fi when you keep settings. |
 | HaLow | Morse Micro 2.2 drivers, 25 MHz Pi SPI, SDIO startup fixes, USB recovery fixes, TCP pacing and a multicast rate-control crash fix. [Wireless settings](./web-ui#halow-link-distance) now use the longest planned hop to set ACK timing. |
-| Mesh | batman-adv and batctl move to 2026.4. The LuCI wizard defaults to [classic multicast flooding](./networking#multicast-on-the-mesh). |
-| Wi-Fi 6 | MT7915 mesh peers can opt into single-user transmit beamforming. HE Extended Range SU is a separate option for 2.4 GHz HE20. See [MT7915 settings](./hardware#mt7915-mesh-options). |
-| Voice | Supported images add [BTECH BS-22 Bluetooth PTT](./comms/setup#bs22). New configurations mark outgoing voice with [CS6](./comms#voice-priority). |
-| Video | [Camera settings](./hardware/cameras#video-transport) add SRT and adaptive bitrate alongside RTSP. |
-
-### Pending changes for 1.9.0
-
-These changes are under review. Check your build before relying on them.
-
-- [Firmware #116](https://github.com/OpenMANET/firmware/pull/116) would preserve explicit user priority 6 on qualifying BATMAN broadcasts in mac80211. The CS6 IP marking alone does not guarantee that wireless queue selection.
-- [Packages #68](https://github.com/OpenMANET/packages/pull/68) would keep native HaLow forwarding disabled where BATMAN handles forwarding, including on upgrades. Its [companion daemon change](https://github.com/OpenMANET/openmanetd/pull/243) covers saving radio settings. This leaves the multicast flooding policy unchanged.
+| Mesh | batman-adv and batctl move to 2026.4. The LuCI wizard defaults to [classic multicast flooding](./networking#multicast-on-the-mesh). Upgrades migrate eligible BATMAN HaLow links to [BATMAN-only forwarding](./networking#halow-forwarding). |
+| Wi-Fi 6 | MT7915 mesh peers can opt into single-user transmit beamforming. HE Extended Range SU is a separate option for 2.4 GHz HE20. MT7915 traffic LED updates default to off. See [MT7915 settings](./hardware#mt7915-mesh-options). |
+| Voice | Supported images add [BTECH BS-22 Bluetooth PTT](./comms/setup#bs22). New configurations mark outgoing voice with [CS6](./comms#voice-priority). Qualifying BATMAN broadcasts retain user priority 6 on 802.11s by default. |
+| Video | [Camera settings](./hardware/cameras#video-transport) default to SRT playback and add optional adaptive bitrate, encoder presets, SRT transfers, and a camera CoT switch. RTSP playback is also available. |
+| GNSS | NMEA forwarding uses the kernel's neighbor cache and reduces repeated ARP broadcasts. See [NMEA streaming](./gnss#nmea-streaming-to-euds). |
 
 ---
 

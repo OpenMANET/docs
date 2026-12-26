@@ -93,6 +93,12 @@ The 1.9.0 LuCI wizard defaults to classic flooding (`multicast_mode=0`). Broadca
 
 Check an upgraded node with `batctl meshif bat0 multicast_mode`. A disabled result means multicast optimization is off and flooding is in use. Existing configurations can differ from wizard defaults.
 
+### HaLow forwarding
+
+Upgrades disable native 802.11s forwarding when the HaLow mesh interfaces are bound to active BATMAN interfaces and BATMAN handles mesh forwarding. The migration preserves the global setting when a HaLow mesh has a standalone or ambiguous binding. The daemon also synchronizes forwarding when you save eligible HaLow radio settings. [Packages #68](https://github.com/OpenMANET/packages/pull/68) · [openmanetd #243](https://github.com/OpenMANET/openmanetd/pull/243)
+
+Check the global setting with `uci -q get mesh11sd.mesh_params.mesh_fwding`. A value of `0` means native forwarding is disabled. A radio save can currently set this value even when the configured BATMAN master is inactive. [Known issue](https://github.com/OpenMANET/openmanetd/issues/245)
+
 ## Why This Design?
 
 This scheme intentionally hides complexity:

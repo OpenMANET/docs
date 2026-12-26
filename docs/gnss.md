@@ -85,8 +85,10 @@ Invalid positions are not shared with EUDs or included in mesh announcements.
 When a valid internal GPS position is available, the service automatically:
 
 1. Converts the position to **NMEA GGA format** (Global Positioning System Fix Data)
-2. Queries current DHCP leases to find connected EUD clients
-3. Sends the NMEA sentence via UDP to each EUD on **port 4349** (Standard Port in ATAK)
+2. Reads local DHCP leases and selects IPv4 addresses on a local subnet.
+3. Sends the NMEA sentence by UDP to those addresses on **port 4349**.
+
+The kernel resolves and caches neighbors as needed. A lease can remain after a client disconnects. [openmanetd #244](https://github.com/OpenMANET/openmanetd/pull/244)
 
 **NMEA GGA Format Example:**
 ```
@@ -108,9 +110,9 @@ The node data worker checks position validity before including position data and
 
 ### Camera Sensor CoT
 
-On Raspberry Pi nodes with a detected camera, a valid position allows `openmanetd` to place the camera on the ATAK map. That position can come from either the internal GPS receiver or the external CoT source. The node sends a linked camera video event and Sensor CoT event to the ATAK SA multicast address at `239.2.3.1:6969`. The advertised video URL uses the node's OpenMANET address and the [selected video transport](./hardware/cameras#video-transport). For RTSP, the default URL is `rtsp://<node-ip>:554/rpicamera`.
+On Raspberry Pi nodes with a detected camera, a valid position allows `openmanetd` to place the camera on the ATAK map. That position can come from either the internal GPS receiver or the external CoT source. The node sends a linked camera video event and Sensor CoT event to the ATAK SA multicast address at `239.2.3.1:6969`. The advertised video URL uses the node's OpenMANET address and the [selected video transport](./hardware/cameras#video-transport). With the default SRT settings, the URL is `srt://<node-ip>:8890?streamid=read:rpicamera`.
 
-Both the camera and a valid position are required. A camera can still provide RTSP video without a position, but it will not appear as a positioned sensor in ATAK. See [Camera Support](./hardware/cameras) for supported sensors and troubleshooting.
+ATAK needs a valid position to place the camera on the map. SRT and RTSP playback work without a position. For supported sensors and troubleshooting, see [Camera Support](./hardware/cameras).
 
 ---
 

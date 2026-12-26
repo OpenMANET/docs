@@ -55,11 +55,13 @@ On 1.9.0, verify HaLow connectivity first, then establish a 20 MHz link between 
 
 HE Extended Range SU (`mesh_er_su`) is a separate 2.4 GHz HE20 transmission mode. Enabling beamforming does not enable it. Neither option applies to HaLow.
 
+MT7915 traffic LED updates are off by default in 1.9.0. To restore them, set the `mt7915e` module parameter `disable_traffic_led=0` at load time. [Firmware change](https://github.com/OpenMANET/firmware/commit/bee61533fccef0bea87e3fea445c7379755ec333)
+
 ## Supported Cameras
 
 Raspberry Pi firmware images support CSI cameras through libcamera and MediaMTX. The tested module is the [Arducam 8 MP IMX219 Camera Module V2-compatible camera](https://www.amazon.com/dp/B083BHJZ16). Drivers are also included for Raspberry Pi Camera Modules 1, 2, and 3 (OV5647, IMX219, and IMX708), plus the IMX477-based Raspberry Pi High Quality Camera.
 
-Camera services start only when `cam -l` detects a compatible sensor. See [Cameras](./hardware/cameras) for compatibility, the RTSP address, service behavior, and ATAK Sensor CoT integration.
+Camera services start only when `cam -l` detects a compatible sensor. See [Cameras](./hardware/cameras) for compatibility, SRT and RTSP playback, service behavior, and ATAK Sensor CoT integration.
 
 ---
 
