@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Web UI
-nav_order: 12
+nav_order: 13
 permalink: /web-ui
 description: Browser-based management and operations interface for OpenMANET nodes.
 ---
@@ -160,7 +160,7 @@ The Settings area replaces the parts of LuCI most operators actually touch. It's
 | **General** | Hostname, comms enable/control source/debug, openmanetd restart, password change, Whisper model manager, raw YAML view |
 | **Wireless** | HaLow + 2.4/5 GHz radio settings: SSID, channel, TX power, country code |
 | **Bluetooth** | Pair a BTECH BS-22 on supported nodes |
-| **Video** | Copy the playback URL, set the encoder and adaptive bitrate, manage SRT transfers, and control camera CoT on supported builds. See [Camera settings](./hardware/cameras#video-transport). |
+| **Video** | Copy the playback URL, set the encoder and adaptive bitrate, manage SRT transfers, and control camera CoT on supported builds. See [Video settings](./video). |
 | **Network** | LAN/DHCP, gateway-mode WAN, static routes |
 | **Firmware** | View current image, upload a new firmware image, schedule reboot |
 | **Terminal** | In-browser shell to the node — handy for nodes you can't reach over SSH |
