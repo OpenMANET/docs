@@ -44,7 +44,7 @@ Each talk group has independent **Send** and **Receive** flags that can be flipp
 - `Send = true` — the mic feeds this group when you PTT.
 - `Receive = true` — audio arriving on this group is decoded and played on this node.
 
-A single node can monitor several groups while transmitting on only one. On first startup only the **first** talk group is send/receive-enabled; the others are dormant until you turn them on at runtime (see [Setting up comms](setup.md#runtime-talk-group-toggles)).
+A single node can monitor several groups while transmitting on only one. On first startup only the **first** talk group is send/receive-enabled; the others are dormant until you turn them on at runtime (see [Setting up comms](setup#6-runtime-talk-group-toggles)).
 
 ---
 
@@ -68,6 +68,8 @@ Every receive-capable talk group has its own jitter buffer:
 A 2-second idle reset also catches edge cases where a sender restarts without rotating its SSRC.
 
 ---
+
+A packet can reach the listener too late for playback. If forward error correction (FEC) cannot recover the missing audio in time, Opus estimates the sound from earlier audio. This is speech concealment. When comparing paths, record consecutive gaps and late arrivals alongside total packet delivery.
 
 ## Adaptive FEC
 

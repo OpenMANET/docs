@@ -8,7 +8,7 @@ description: Gateworks Venice hardware support for OpenMANET.
 ---
 
 # Gateworks Venice
-OpenMANET is able to run on Gateworks Venice based SBCs.  The offer many different models, and while OpenMANET should run on all of them, it has only been tested on a few models.
+Check the slot layout before selecting radios. The 7100 has one full-size slot. The 7200 and 7500 can carry both [HaLow and Wi-Fi 6 mesh links](../networking#how-the-radios-work-together).
 
 ## Supported Hardware
 

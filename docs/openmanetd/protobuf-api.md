@@ -9,7 +9,7 @@ description: Getting started with the OpenMANET protobuf API using ConnectRPC SD
 
 # Protobuf API
 
-The OpenMANETd daemon exposes a protobuf-based API via [ConnectRPC](https://connectrpc.com/). The schema is published on the Buf Schema Registry at [buf.build/openmanet/protobufs](https://buf.build/openmanet/protobufs), which provides auto-generated SDKs for multiple languages. For curl-based examples and a full endpoint reference, see the [OpenMANETd Daemon](../openmanetd.md) page.
+The OpenMANETd daemon exposes a protobuf-based API via [ConnectRPC](https://connectrpc.com/). The schema is published on the Buf Schema Registry at [buf.build/openmanet/protobufs](https://buf.build/openmanet/protobufs), which provides auto-generated SDKs for multiple languages. For curl-based examples and a full endpoint reference, see the [OpenMANETd Daemon](../openmanetd) page.
 
 ---
 
@@ -237,7 +237,7 @@ This pulls the schema directly from the BSR and generates code into `gen/go/`. A
 
 ## Next Steps
 
-- [OpenMANETd Daemon](/openmanetd) -- Full API endpoint reference with curl examples
+- [OpenMANETd Daemon](../openmanetd) -- Full API endpoint reference with curl examples
 - [ConnectRPC Documentation](https://connectrpc.com/docs/introduction) -- Protocol details and advanced client configuration
 - [Buf Schema Registry](https://buf.build/openmanet/protobufs) -- Browse the schema and view generated documentation
 - [Protocol Buffers Guide](https://protobuf.dev/) -- Protobuf language reference

@@ -46,6 +46,8 @@ The HaLow Link 2 uses the board-specific calibration file `bcf_mm_hl2_ext.bin` f
 
 ### Default Configuration
 
+Match the HaLow channel and width to your peers during [initial setup](../initial-setup.html). The onboard 2.4 GHz radio uses 802.11n and cannot provide an 802.11ax link.
+
 | Setting | Value |
 |---------|-------|
 | HaLow Channel | 28 (916 MHz, 8 MHz BW) |

@@ -19,12 +19,12 @@ This page covers the **Multicast Only** path. The Voice plugin's Mumble path is 
 
 ## 1. Prerequisites
 
-- OpenMANET comms is already running on at least one mesh node — see [Setting up comms](setup.md). You need to know the **multicast address** and **port** of the talk group you want the ATAK device to join.
+- OpenMANET comms is already running on at least one mesh node — see [Setting up comms](setup). You need to know the **multicast address** and **port** of the talk group you want the ATAK device to join.
 - ATAK is installed on an Android device with the Voice plugin v1.7.8 or later loaded.
 - The Android device is joined to the OpenMANET mesh, either:
-  - associated to a mesh point's 2.4/5 GHz AP (see [Networking](../networking.md#client-access-per-mesh-point)), or
+  - associated to a mesh point's 2.4/5 GHz AP (see [Networking](../networking#client-access-per-mesh-point)), or
   - attached via Ethernet to a mesh point.
-- The Android device has an IP address inside `10.41.0.0/16`. If it doesn't, it isn't actually on the mesh — fix that first. See [Networking](../networking.md#flat-mesh-domain-for-every-use).
+- The Android device has an IP address inside `10.41.0.0/16`. If it doesn't, it isn't actually on the mesh — fix that first. See [Networking](../networking#flat-mesh-domain-for-every-use).
 
 ---
 
@@ -109,14 +109,15 @@ Do not assume audio interop until both directions pass this test.
 ## 7. Caveats
 
 - **Use RTP, never UDP.** The Voice plugin's UDP mode sends raw audio with no RTP header. OpenMANET will not understand it.
-- **Multicast TTL.** OpenMANET sets multicast TTL to 1. That's fine across a single BATMAN-V mesh but will not cross routed boundaries — the ATAK device must be on the same L2 broadcast domain (`br-ahwlan`) as a mesh point.
-- **Half-duplex is one-sided.** OpenMANET enforces half-duplex within a talk group (see [How comms works](how-it-works.md#half-duplex)). The Voice plugin does not — multiple ATAK users can PTT at once, and those overlapping streams will collide on OpenMANET receivers. Apply normal voice discipline.
+- **Multicast TTL.** OpenMANET sends voice with a TTL of 32. BATMAN forwards at layer 2, so each wireless hop does not consume an IP hop. Keep the ATAK device on the mesh LAN unless you have configured multicast routing.
+
+- **Half-duplex is one-sided.** OpenMANET enforces half-duplex within a talk group (see [How comms works](how-it-works#half-duplex)). The Voice plugin does not — multiple ATAK users can PTT at once, and those overlapping streams will collide on OpenMANET receivers. Apply normal voice discipline.
 - **Engineering Channel does not bridge.** It only reaches Voice-plugin users on the same mission.
 
 ---
 
 ## See also
 
-- [Setting up comms](setup.md) — bring comms up on the OpenMANET side first.
-- [How comms works](how-it-works.md) — Opus pipeline, talk groups, half-duplex, jitter buffer.
-- [Networking](../networking.md) — flat `10.41.0.0/16` mesh, BATMAN-V multicast, client access.
+- [Setting up comms](setup) — bring comms up on the OpenMANET side first.
+- [How comms works](how-it-works) — Opus pipeline, talk groups, half-duplex, jitter buffer.
+- [Networking](../networking) — flat `10.41.0.0/16` mesh, BATMAN-V multicast, client access.

@@ -4,12 +4,12 @@ title: Cameras
 parent: Hardware
 nav_order: 5
 permalink: /hardware/cameras
-description: Raspberry Pi camera support, MediaMTX RTSP streaming, and ATAK Sensor CoT integration.
+description: Raspberry Pi camera support, SRT and RTSP streaming, and ATAK Sensor CoT integration.
 ---
 
 # Cameras
 
-OpenMANET supports Raspberry Pi CSI cameras on its Raspberry Pi 4/CM4, Raspberry Pi 3B, and Raspberry Pi Zero 2 W images. When a compatible camera is connected, the node automatically provides an RTSP stream through MediaMTX. If the node also has a valid position, `openmanetd` advertises the camera to ATAK with Cursor-on-Target (CoT) messages.
+OpenMANET supports Raspberry Pi CSI cameras on its Raspberry Pi 4/CM4, Raspberry Pi 3B, and Raspberry Pi Zero 2 W images. When a compatible camera is connected, the node starts MediaMTX. If the node also has a valid position, `openmanetd` advertises the camera to ATAK with Cursor-on-Target (CoT) messages.
 
 ## Supported Cameras
 
@@ -56,6 +56,32 @@ After attaching a camera and rebooting, you can resynchronize the services manua
 /etc/init.d/rpi-camera-services restart
 ```
 
+## Video transport
+
+SRT is the default playback transport on 1.9.0 camera builds. Open **Settings → Video**, select the transport your viewer supports, and copy **Camera playback URL**. With the default port and path, the SRT URL is:
+
+```text
+srt://<node-ip>:8890?streamid=read:rpicamera
+```
+
+**SRT caller latency** is optional. The field uses milliseconds. The copied URL expresses that value in microseconds for FFmpeg-style callers.
+
+### Encoder and adaptive bitrate
+
+The built-in camera can use its current resolution or a 720p or 1080p preset. On images that include software H.264, turn off **Hardware acceleration** to select 1440p at up to 10 frames per second. The encoder and resolution take effect the next time the local camera starts.
+
+**GhostNet adaptive bitrate** is off by default. To enable it, select SRT and set minimum and maximum bitrates. It follows the BATMAN next hop for SRT viewers and adjusts the local camera's bitrate at the selected resolution.
+
+### SRT push, ingest, and relay
+
+- **Outgoing push** sends a local stream to a remote SRT listener. Paste its publish URL and leave **Local camera path** blank to use the built-in camera path.
+- **Open ingest** creates a local path that accepts an external SRT publisher. Copy **Encoder publish URL** for the encoder and **Ingest playback URL** for the viewer. Any publisher that can reach the open path can attempt to connect.
+- **Open relay** pulls from a remote SRT source when a viewer connects. Paste the remote read URL, then copy **Relay playback URL** for the viewer.
+
+Close ingest or relay when finished. Both paths expire when MediaMTX restarts. On Raspberry Pi builds, the startup service stops MediaMTX when it finds no CSI camera, so the Video page's ingest and relay controls are unavailable in that configuration. [Known issue](https://github.com/OpenMANET/packages/issues/72)
+
+If an invalid destination blocks saving with push turned off, enable the checkbox to reveal the destination, clear it, turn push off, and save. [Known issue](https://github.com/OpenMANET/openmanetd/issues/246)
+
 ## RTSP Stream
 
 MediaMTX listens for RTSP clients on port `554`. OpenMANET uses the IPv4 address assigned to the `ahwlan` network, normally the `br-ahwlan` bridge, and publishes the camera at this address:
@@ -84,14 +110,15 @@ The default MediaMTX setting is `:554`, which listens on port 554 and allows the
 Camera advertisement in ATAK requires all of the following:
 
 - A camera detected by `cam -l`
+- **Advertise camera via CoT** enabled in **Settings → Video**
 - GNSS enabled in `openmanetd`
 - CoT output enabled with `gnss.sendAsExternalGNSSSource.sendAsCoT: true`
 - A valid position from either the internal GPS receiver or a directly connected ATAK EUD using the external CoT source
 - An IPv4 address on `br-ahwlan`
 
-When these conditions are met, `openmanetd` sends a camera video event and a linked Sensor CoT event to the ATAK Situational Awareness multicast group at `239.2.3.1:6969`. Updates are rate-limited to once every 30 seconds. The sensor appears in ATAK at the node's selected position, and its video entry points to the node's `/rpicamera` RTSP stream.
+When these conditions are met, `openmanetd` sends a camera video event and a linked Sensor CoT event to the ATAK Situational Awareness multicast group at `239.2.3.1:6969`. Updates are rate-limited to once every 30 seconds. The sensor appears in ATAK at the node's selected position, and its video entry points to the selected playback transport.
 
-If the camera works over RTSP but the selected source has no valid position, the camera CoT is not sent because there is nowhere to place the sensor marker. In internal mode, GPS must report `mode: 2` or `mode: 3`. A node without a receiver can instead select **External · EUD (ATAK) via CoT** on the Web UI GPS page.
+If video plays but the selected source has no valid position, the camera CoT is not sent because there is nowhere to place the sensor marker. In internal mode, GPS must report `mode: 2` or `mode: 3`. A node without a receiver can instead select **External · EUD (ATAK) via CoT** on the Web UI GPS page.
 
 For an internal receiver, verify its position with:
 
@@ -128,8 +155,9 @@ logread | grep -E 'rpi-camera-services|mediamtx|camera-onvif-server'
 
 MediaMTX will not remain running without a detected camera, and the ONVIF service waits for the `ahwlan` interface to have an IPv4 address.
 
-### RTSP works but no camera appears in ATAK
+### Video plays but no camera appears in ATAK
 
+- Confirm **Advertise camera via CoT** is enabled in **Settings → Video**.
 - For the internal source, confirm the GPS TPV report has `"mode":2` or `"mode":3` and includes latitude and longitude.
 - For the external CoT source, confirm the ATAK device is directly connected to the node and appears in `/tmp/dhcp.leases`.
 - Confirm CoT output is enabled in `/etc/openmanetd/config.yml`.

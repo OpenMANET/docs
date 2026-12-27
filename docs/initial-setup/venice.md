@@ -2,7 +2,7 @@
 layout: default
 title: Gateworks Venice
 parent: Initial Setup
-nav_order: 3
+nav_order: 4
 permalink: /initial-setup/venice
 description: Initial setup guide for Gateworks Venice devices on OpenMANET.
 ---
@@ -25,7 +25,7 @@ After trying several different ways to install the firmware, here is the easiest
 - Software for a Serial interface
 
 **IMPORTANT**
-Follow all instructions from Gateworks to [prevent a group loop](https://trac.gateworks.com/wiki/gettingstarted#Power) with your JTAG device
+Follow all instructions from Gateworks to [prevent a ground loop](https://trac.gateworks.com/wiki/gettingstarted#Power) with your JTAG device
 
 Steps to get a serial console (Linux/MacOS)
 1. Connect your JTAG device to a USB port
