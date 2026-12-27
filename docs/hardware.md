@@ -51,9 +51,65 @@ Choose either an MM6108 radio or an MM8108 radio for a node; the cards are alter
 
 ## MT7915 mesh options
 
-On 1.9.0, verify HaLow connectivity first, then establish a 20 MHz link between the secondary MT7915 radios. To test explicit single-user transmit beamforming, uncomment `options mt7915e mesh_su_txbf=1` in `/etc/modules.conf` on both MT7915 peers and reboot them. Comment the line again and reboot to return to the default. Keep another management path available while changing the radio.
+These options affect the secondary MT7915 Wi-Fi mesh radio. Verify HaLow connectivity first and keep a separate management path available while rebooting or reconnecting peers. Test one option at a time and compare traffic in both directions.
 
-HE Extended Range SU (`mesh_er_su`) is a separate 2.4 GHz HE20 transmission mode. Enabling beamforming does not enable it. Neither option applies to HaLow.
+### Explicit single-user beamforming
+
+The transmitter sends a sounding signal and uses feedback from one peer to adjust how its antennas transmit to that peer. This is the opt-in Wi-Fi 6 beamforming feature in 1.9.0. The transmitter needs at least two transmit chains.
+
+On **both MT7915 peers**, uncomment or add this line in `/etc/modules.conf`, then reboot both nodes.
+
+```text
+options mt7915e mesh_su_txbf=1
+```
+
+Run `cat /sys/module/mt7915e/parameters/mesh_su_txbf` on each node. Expect `Y` for enabled or `N` for the default. To disable it, remove the parameter or comment out its dedicated line and reboot both peers.
+
+In a 2.4 GHz HE20 test between two Ravens, the weaker direction improved from 7.11 to 10.76 Mbit/s at one placement and offered load. The 40 MHz test showed no consistent gain. [Beamforming tests](https://github.com/OpenMANET/firmware/pull/106)
+
+### Implicit beamforming (experimental)
+
+The transmitter estimates the path from signals it receives from the peer. The existing mt76 driver exposes a temporary control on builds with debugfs available. The setting applies to the MT7915 device. In an 802.11n bench test with two streams and automatic rates, the driver recorded zero implicit beamformed transmissions. [Test conditions and results](https://github.com/OpenMANET/firmware/pull/106)
+
+Leave explicit beamforming off for this test. Run `iw dev` to find the MT7915 mesh interface and its PHY. For example, `phy#1` corresponds to `phy1`. As root on each transmitting node, substitute the correct PHY below.
+
+```sh
+radio=/sys/kernel/debug/ieee80211/phy1/mt76
+cat "$radio/implicit_txbf"
+```
+
+If the file exists, record its original value. Enable the option and check that it reads back as `1`.
+
+```sh
+echo 1 > "$radio/implicit_txbf"
+cat "$radio/implicit_txbf"
+```
+
+Reconnect the mesh peers to apply the change. To restore the default, run `echo 0 > "$radio/implicit_txbf"` in the same shell and reconnect the peers, or reboot.
+
+### Verify beamforming activity
+
+Where debugfs is available, set `radio` as above and run this command before and after sending unicast traffic over the MT7915 link.
+
+```sh
+grep 'Tx Beamformer applied PPDU counts' "$radio/tx_stats"
+```
+
+An increase in `eBF` indicates explicit beamforming activity. An increase in `iBF` indicates implicit activity. These counters cover the radio, so isolate the test traffic when checking a particular peer.
+
+### HE Extended Range SU
+
+This separate transmission mode trades peak throughput for a more robust single-stream transmission at MCS 0. It requires the primary MT7915 PHY on a 2.4 GHz HE20 mesh with SAE. It applies to protected unicast data when the receiving peer advertises support.
+
+Add the following line to `/etc/modules.conf` on **both peers** and reboot both nodes.
+
+```text
+options mt7915e mesh_er_su=1
+```
+
+Check for `Y` with `cat /sys/module/mt7915e/parameters/mesh_er_su`. Remove the parameter or comment out its dedicated line and reboot to return to the default (`N`). Short-range tests confirmed packet delivery in both directions. The range improvement remains unmeasured. [HE Extended Range SU test notes](https://github.com/OpenMANET/firmware/blob/1.9.0/docs/mt7915-mesh-er-su.md)
+
+### Traffic LED
 
 MT7915 traffic LED updates are off by default in 1.9.0. To restore them, set the `mt7915e` module parameter `disable_traffic_led=0` at load time. [Firmware change](https://github.com/OpenMANET/firmware/commit/bee61533fccef0bea87e3fea445c7379755ec333)
 
