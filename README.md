@@ -18,6 +18,7 @@ Hardware includes Raspberry Pi boards, Gateworks Venice, HaLowLink 2 and Heltec 
   - 🚀 Initial setup: **[initial-setup.html](https://openmanet.github.io/docs/initial-setup.html)**
   - 🧰 Hardware: **[hardware](https://openmanet.github.io/docs/hardware)**
   - 📷 Cameras: **[hardware/cameras](https://openmanet.github.io/docs/hardware/cameras)**
+  - 🎥 Video: **[video](https://openmanet.github.io/docs/video)**
   - 🕸️ Networking: **[networking](https://openmanet.github.io/docs/networking)**
   - 🛠️ Troubleshooting: **[troubleshooting](https://openmanet.github.io/docs/troubleshooting)**
   - 📡 Range testing: **[range-testing.html](https://openmanet.github.io/docs/range-testing.html)**

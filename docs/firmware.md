@@ -24,7 +24,7 @@ OpenMANET 1.9.0 supports HaLow alone or HaLow with an additional 802.11ax mesh r
 | Mesh | batman-adv and batctl move to 2026.4. The LuCI wizard defaults to [classic multicast flooding](./networking#multicast-on-the-mesh). Upgrades migrate eligible BATMAN HaLow links to [BATMAN-only forwarding](./networking#halow-forwarding). |
 | Wi-Fi 6 | MT7915 mesh peers can opt into single-user transmit beamforming. HE Extended Range SU is a separate option for 2.4 GHz HE20. MT7915 traffic LED updates default to off. See [MT7915 settings](./hardware#mt7915-mesh-options). |
 | Voice | Supported images add [BTECH BS-22 Bluetooth PTT](./comms/setup#bs22). New configurations mark outgoing voice with [CS6](./comms#voice-priority). Qualifying BATMAN broadcasts retain user priority 6 on 802.11s by default. |
-| Video | [Camera settings](./hardware/cameras#video-transport) default to SRT playback and add optional adaptive bitrate, encoder presets, SRT transfers, and a camera CoT switch. RTSP playback is also available. |
+| Video | [Video settings](./video) default to SRT playback and add optional adaptive bitrate, encoder presets, SRT transfers, and a camera CoT switch. RTSP playback is also available. |
 | GNSS | NMEA forwarding uses the kernel's neighbor cache and reduces repeated ARP broadcasts. See [NMEA streaming](./gnss#nmea-streaming-to-euds). |
 
 ---

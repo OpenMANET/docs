@@ -21,7 +21,7 @@ OpenMANET does not support 802.11ax-only mesh nodes.
 
 1. [Choose hardware](./hardware) and [match the firmware](./firmware) to the board, radio and interface.
 2. [Set up each node](./initial-setup.html) and [check the mesh path](./networking#how-the-radios-work-together).
-3. Open the [Web UI](./web-ui) to configure [push-to-talk voice](./comms), [position sharing](./gnss) or a [camera](./hardware/cameras).
+3. Open the [Web UI](./web-ui) to configure [push-to-talk voice](./comms), [position sharing](./gnss) or [video streaming](./video).
 
 For changes since 1.8.1, see [What's new in 1.9.0](./firmware#release-190).
 

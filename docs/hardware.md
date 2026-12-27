@@ -117,7 +117,7 @@ MT7915 traffic LED updates are off by default in 1.9.0. To restore them, set the
 
 Raspberry Pi firmware images support CSI cameras through libcamera and MediaMTX. The tested module is the [Arducam 8 MP IMX219 Camera Module V2-compatible camera](https://www.amazon.com/dp/B083BHJZ16). Drivers are also included for Raspberry Pi Camera Modules 1, 2, and 3 (OV5647, IMX219, and IMX708), plus the IMX477-based Raspberry Pi High Quality Camera.
 
-Camera services start only when `cam -l` detects a compatible sensor. See [Cameras](./hardware/cameras) for compatibility, SRT and RTSP playback, service behavior, and ATAK Sensor CoT integration.
+Camera services start only when `cam -l` detects a compatible sensor. See [Cameras](./hardware/cameras) for compatibility, service behavior, and ATAK Sensor CoT integration. See [Video](./video) for SRT and RTSP playback.
 
 ---
 
@@ -138,7 +138,7 @@ Camera services start only when `cam -l` detects a compatible sensor. See [Camer
 | Page | Description |
 |------|-------------|
 | [Raspberry Pi Variants](./hardware/raspberry-pi) | MM8108 upgrade path, detailed parts list, interface reference, CM4 carrier boards, and M.2 Wi‑Fi cards |
-| [Cameras](./hardware/cameras) | Supported CSI cameras, MediaMTX RTSP streaming, and ATAK Sensor CoT integration |
+| [Cameras](./hardware/cameras) | Supported CSI cameras, automatic startup, and ATAK Sensor CoT integration |
 | [HaLowLink2](./hardware/halowlink2) | HaLowLink2-specific hardware notes |
 | [Heltec](./hardware/heltec) | Heltec hardware support |
 | [Gateworks Venice](./hardware/venice) | Gateworks Venice hardware support |
