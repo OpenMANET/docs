@@ -1,9 +1,9 @@
 ---
 layout: default
-title: ADS-B to CoT
+title: ADS-B Aircraft Tracking in TAK
 nav_order: 8
 permalink: /adsb-to-cot
-description: ADS-B to Cursor on Target gateway using ADSBCOT on OpenMANET images.
+description: Install ADSBCOT and dump1090 on an OpenMANET node to forward ADS-B aircraft reports from an RTL-SDR receiver to TAK as Cursor on Target markers.
 ---
 
 # ADS-B to CoT

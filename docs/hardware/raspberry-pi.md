@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Raspberry Pi
+title: Raspberry Pi Boards and HaLow HATs
 parent: Hardware
 nav_order: 1
 permalink: /hardware/raspberry-pi

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Raspberry Pi
+title: Raspberry Pi Firmware and Initial Setup
 parent: Initial Setup
 nav_order: 1
 permalink: /initial-setup/raspberry-pi

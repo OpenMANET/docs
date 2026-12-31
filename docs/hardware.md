@@ -4,7 +4,7 @@ title: Hardware
 nav_order: 4
 has_children: true
 permalink: /hardware
-description: Overview of all supported hardware for OpenMANET nodes.
+description: Compare supported OpenMANET boards, HaLow modules, camera options, and Wi-Fi 6 cards. Check USB and PCIe compatibility before buying parts.
 ---
 
 # Hardware

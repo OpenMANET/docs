@@ -1,10 +1,10 @@
 ---
 layout: default
-title: Gateworks Venice
+title: Gateworks Venice Boards and Radio Cards
 parent: Hardware
 nav_order: 4
 permalink: /hardware/venice
-description: Gateworks Venice hardware support for OpenMANET.
+description: Compare Gateworks Venice 7100, 7200, and 7500 slot layouts for Wi-Fi HaLow radios and dual-radio OpenMANET builds.
 ---
 
 # Gateworks Venice

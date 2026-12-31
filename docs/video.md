@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Video
+title: Mesh Video Streaming
 nav_order: 12
 permalink: /video
 description: Watch a camera across the mesh, connect an external SRT encoder, or forward a stream between OpenMANET nodes.

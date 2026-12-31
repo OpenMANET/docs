@@ -1,9 +1,9 @@
 ---
 layout: home
-title: OpenMANET
+title: Wi-Fi HaLow Mesh Radio Documentation
 nav_order: 1
 permalink: /
-description: OpenMANET requires Wi-Fi HaLow (802.11ah) on every mesh node. Supported nodes can add Wi-Fi 6 (802.11ax) through batman-adv.
+description: Choose Wi-Fi HaLow hardware, download OpenMANET firmware, and set up your first mesh node. Find guides for networking, ATAK, push-to-talk, video, and GPS.
 ---
 
 {% include intro.html %}

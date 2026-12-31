@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Range Testing
+title: Wi-Fi HaLow Range Testing
 nav_order: 8
 description: Field test results of Wi-Fi HaLow (802.11ah) mesh networking with Raspberry Pi HATs at Pulpit Rock, Colorado Springs.
 ---

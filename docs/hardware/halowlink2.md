@@ -1,6 +1,6 @@
 ---
 layout: default
-title: HaLowLink2
+title: HaLowLink 2 Hardware
 parent: Hardware
 nav_order: 2
 permalink: /hardware/halowlink2

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Cameras
+title: Raspberry Pi Cameras and Video Streaming
 parent: Hardware
 nav_order: 5
 permalink: /hardware/cameras

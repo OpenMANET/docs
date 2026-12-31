@@ -1,9 +1,9 @@
 ---
 layout: default
-title: BLOS
+title: Beyond Line of Sight (BLOS) Networking
 nav_order: 6
 permalink: /blos
-description: BLOS (Beyond Line of Sight) allows for bridging mesh segments across the internet
+description: Connect separate OpenMANET mesh networks over the internet with Beyond Line of Sight (BLOS) bridging.
 ---
 
 # BLOS (Beyond Line of Sight)

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: AIS to CoT
+title: AIS Vessel Tracking in TAK
 nav_order: 16
 permalink: /ais-to-cot
 description: Forward vessel positions from an AIS receiver to TAK on custom OpenMANET images with AISCOT.

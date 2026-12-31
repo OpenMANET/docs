@@ -1,6 +1,6 @@
 ---
 layout: default
-title: GNSS
+title: GPS and GNSS Position Sharing
 nav_order: 9
 permalink: /gnss
 description: GPS/GNSS integration for position tracking, ATAK CoT messaging, and NMEA streaming to end-user devices.
