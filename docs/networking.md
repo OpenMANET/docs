@@ -25,6 +25,8 @@ A voice packet from A reaches B over HaLow. B can forward it to C over HaLow or 
 2. Run `batctl meshif bat0 interface` to check active members and `batctl meshif bat0 neighbors` to see direct peers on each radio.
 3. Run `batctl meshif bat0 originators` to check the selected next hop and outgoing interface for a remote node. Test traffic in both directions.
 
+Use the [HaLow channel scanner](./halow-scanner) to compare noise at each site before choosing a channel.
+
 ## Flat Mesh Domain for Every Use
 
 Mesh points and gateways share the same subnet. Gateway addresses are in `10.41.0.0/24`, for example `10.41.0.1`.

@@ -7,12 +7,14 @@ Getting started:
 Networking:
   - [networking, mesh]
   - [blos, globe]
+  - [halow-scanner, scan, HaLow Scanner]
   - [range-testing, signal]
   - [gnss, target]
 Applications:
   - [comms, mic, Push-to-Talk]
   - [video, video]
   - [adsb-to-cot, plane]
+  - [ais-to-cot, ship]
 Reference:
   - [openmanetd, code]
   - [troubleshooting, tool]

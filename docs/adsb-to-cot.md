@@ -16,6 +16,8 @@ For deeper details, refer to the [official ADSBCOT documentation](https://github
 
 ---
 
+For vessel tracks, see [AIS to CoT](./ais-to-cot). To measure channel noise with the same receiver, see [HaLow channel scanner](./halow-scanner).
+
 ## Features
 
 - Converts ADS-B messages to CoT format for TAK clients.
