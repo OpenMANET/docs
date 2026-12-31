@@ -816,7 +816,7 @@ def agent_loaded(label: str) -> bool:
 
 
 def idle_restart_status(path: str, now: datetime, loaded=None) -> dict[str, dict]:
-    """Heartbeat of the ci-k3s idle-restart agent on the Studio.
+    """Heartbeat of the ci-k3s idle-restart agent on the Studio, which repairs the cluster.
 
     Same idea as deploy_status: a stopped agent must not look like a quiet one.
     Before the LaunchAgent is loaded there is one info line; after, a failure
@@ -893,7 +893,7 @@ def biggest_processes(run) -> list[str]:
 
 
 def host_memory(previous: dict | None = None, warn_gib: float = 4.0, crit_gib: float = 8.0,
-                idle_status: str = "", run=None) -> dict[str, dict]:
+                run=None) -> dict[str, dict]:
     """Swap and memory pressure of the Mac running ci-watch, read with sysctl and top.
 
     Replaces the runner page's swap alerts, so nobody has to open a dashboard.
@@ -928,15 +928,8 @@ def host_memory(previous: dict | None = None, warn_gib: float = 4.0, crit_gib: f
         return {}
     top = ", ".join(biggest_processes(run)) or "unknown"
     text = (f"Mac is swapping: {gib(used)} of {gib(total)} swap in use, memory pressure {PRESSURE.get(level, level)}. "
-            f"Biggest: {top}. The ci-k3s idle restart frees its VM when ARC is idle; "
+            f"Biggest: {top}. A VM keeps the memory it took until it restarts; "
             "Docker Desktop and idle apps are the other usual causes")
-    if idle_status and os.path.exists(idle_status):
-        try:
-            with open(idle_status, encoding="utf-8") as f:
-                st = json.load(f)
-            text += f". Idle restart last said {st.get('action')} ({str(st.get('reason') or '')[:80]})"
-        except (OSError, ValueError):
-            pass
     return {f"host:memory:{severity}": {"level": severity, "url": MEMORY_URL, "text": text}}
 
 
@@ -1558,7 +1551,7 @@ def run_once(gh, args, now: datetime, state: dict, runner_fetch=None) -> tuple[d
     found.update(idle_restart_status(getattr(args, "idle_restart_status", IDLE_RESTART), now,
                                      loaded=getattr(args, "idle_restart_loaded", None)))
     found.update(host_memory(previous_active, getattr(args, "swap_warn_gb", 4.0), getattr(args, "swap_crit_gb", 8.0),
-                             getattr(args, "idle_restart_status", IDLE_RESTART), run=getattr(args, "run", None)))
+                             run=getattr(args, "run", None)))
     proc_found, proc_track = process_memory(state.get("processes", {}), now, getattr(args, "process_crit_gb", 8.0),
                                             getattr(args, "process_growth_gb", 4.0), previous_active,
                                             run=getattr(args, "run", None))

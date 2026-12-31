@@ -650,7 +650,7 @@ class FixOnceTest(unittest.TestCase):
     TOP = ("Processes: 600 total\n\nCOMMAND          MEM\ncom.apple.Virtua 11G+\n"
            "com.apple.Virtua 8900M\nDocker Desktop   2100M\nSafari           900M\n")
 
-    def mem(self, swap="total = 2048.00M  used = 512.00M  free = 1536.00M  (encrypted)", level="1", idle="",
+    def mem(self, swap="total = 2048.00M  used = 512.00M  free = 1536.00M  (encrypted)", level="1",
             previous=None, warn=4.0, crit=8.0):
         out = {"vm.swapusage": swap, "kern.memorystatus_vm_pressure_level": level}
 
@@ -658,7 +658,7 @@ class FixOnceTest(unittest.TestCase):
             if cmd[0] == "sysctl":
                 return out[cmd[-1]]
             return self.TOP
-        return cw.host_memory(previous, warn, crit, idle, run=run)
+        return cw.host_memory(previous, warn, crit, run=run)
 
     def test_low_swap_normal_pressure_is_quiet(self):
         self.assertEqual(self.mem(), {})
@@ -668,7 +668,6 @@ class FixOnceTest(unittest.TestCase):
         item = found["host:memory:warn"]
         self.assertIn("4.5 GiB of 6.0 GiB swap in use", item["text"])
         self.assertIn("Biggest: VM 11G+, VM 8900M, Docker Desktop 2100M, Safari 900M", item["text"])
-        self.assertIn("ci-k3s idle restart", item["text"])
         self.assertIn("Docker Desktop and idle apps", item["text"])
         self.assertTrue(item["url"].endswith("#host-memory"))
 
@@ -699,14 +698,6 @@ class FixOnceTest(unittest.TestCase):
         big = "total = 10240.00M  used = 9216.00M  free = 1024.00M"
         self.assertEqual(self.mem(swap=big, level="4", warn=0), {})
         self.assertIn("host:memory:warn", self.mem(swap=big, crit=0))
-
-    def test_memory_alert_quotes_idle_restart_status(self):
-        with tempfile.TemporaryDirectory() as d:
-            path = os.path.join(d, "status.json")
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump({"ok": True, "action": "wait", "reason": "jobs running"}, f)
-            found = self.mem(level="2", idle=path)
-        self.assertIn("Idle restart last said wait (jobs running)", found["host:memory:warn"]["text"])
 
     @staticmethod
     def top(*rows):
