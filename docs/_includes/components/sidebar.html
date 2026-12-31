@@ -1,0 +1,28 @@
+{% include symbols.html %}
+<aside class="side-bar">
+<nav id="site-nav" class="site-nav" aria-label="Documentation">
+{% for section in site.data.navigation %}
+  <div class="group">{{ section[0] }}</div>
+  <ul class="nav-list">
+  {% for item in section[1] %}
+    {% assign file = item[0] | append: '.md' %}
+    {% assign guide = site.pages | where: 'path', file | first %}
+    {% assign children = site.pages | where: 'parent', guide.title | sort: 'nav_order' %}
+    <li class="nav-list-item">
+      {% if children.size > 0 %}
+      <button class="nav-list-expander btn-reset" aria-label="Toggle {{ guide.title | escape }} guides" aria-pressed="false">{% include icon.html name="chevron" %}</button>
+      {% endif %}
+      <a class="nav-list-link" href="{{ guide.url | relative_url }}"{% if page.url == guide.url %} aria-current="page"{% endif %}>{% assign symbol = item[1] %}{% include icon.html name=symbol %}{{ item[2] | default: guide.title | escape }}</a>
+      {% if children.size > 0 %}
+      <ul class="nav-list">
+        {% for child in children %}
+        <li class="nav-list-item"><a class="nav-list-link" href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+{% endfor %}
+</nav>
+</aside>

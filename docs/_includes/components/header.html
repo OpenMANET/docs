@@ -1,0 +1,9 @@
+<header class="main-header" id="main-header">
+  <button id="menu-button" class="btn-reset" aria-label="Toggle menu" aria-pressed="false" aria-controls="site-nav">{% include icon.html name="menu" %}</button>
+  <a class="wordmark" href="{{ '/' | relative_url }}">{% include icon.html name="mark" %}OpenMANET <span>Docs</span></a>
+  {% include components/search_header.html %}
+  <div class="external">
+    <a href="https://openmanet.net/">Website {% include icon.html name="external" %}</a>
+    <a href="https://github.com/OpenMANET/docs" aria-label="GitHub">{% include icon.html name="git" %}<span>GitHub</span></a>
+  </div>
+</header>

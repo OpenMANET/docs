@@ -6,24 +6,16 @@ permalink: /
 description: OpenMANET requires Wi-Fi HaLow (802.11ah) on every mesh node. Supported nodes can add Wi-Fi 6 (802.11ax) through batman-adv.
 ---
 
-# OpenMANET
+{% include intro.html %}
 
-**OpenMANET** turns supported OpenWrt devices into a mobile ad hoc network (MANET). Phones, tablets and computers connect over local Wi-Fi or Ethernet to share voice, maps and video without an internet connection.
+## How the mesh works
 
-**Every OpenMANET mesh node requires Wi-Fi HaLow (802.11ah).** OpenMANET supports two radio configurations.
+Each OpenMANET node needs **Wi-Fi HaLow (802.11ah)**. Phones, tablets, and computers connect to a nearby node over local Wi-Fi or Ethernet.
 
 - **HaLow only** uses HaLow for all wireless mesh links.
-- **HaLow + Wi-Fi 6 (802.11ax)** adds a second mesh link between compatible dual-radio nodes. batman-adv bonds both interfaces into one mesh.
+- **HaLow + Wi-Fi 6** adds a second link between compatible dual-radio nodes. `batman-adv` bonds both interfaces into one mesh. Wi-Fi 6 (802.11ax) alone cannot form an OpenMANET mesh.
 
-OpenMANET does not support 802.11ax-only mesh nodes.
-
-## Start here
-
-1. [Choose hardware](./hardware) and [match the firmware](./firmware) to the board, radio and interface.
-2. [Set up each node](./initial-setup.html) and [check the mesh path](./networking#how-the-radios-work-together).
-3. Open the [Web UI](./web-ui) to configure [push-to-talk voice](./comms), [position sharing](./gnss) or [video streaming](./video).
-
-For changes since 1.8.1, see [What's new in 1.9.0](./firmware#release-190).
+[Check the mesh path](./networking#how-the-radios-work-together), then use the [Web UI](./web-ui) to configure [push-to-talk voice](./comms), [position sharing](./gnss), or [video streaming](./video).
 
 ## Features by platform
 
@@ -42,8 +34,7 @@ For changes since 1.8.1, see [What's new in 1.9.0](./firmware#release-190).
 
 A `10.41.x.x` lease shows that your device has a local address. To check connectivity beyond your own node, open a second node by IP or hostname. See [Troubleshooting](./troubleshooting) if it is unreachable.
 
-## 📡 Range Testing  
-Want to see how OpenMANET performs in the field?  
-Check out the dedicated **[Wi-Fi HaLow Range Testing](./range-testing.html)** page for detailed results, images, and notes from real-world testing.
+## Range testing
+{: id="-range-testing" }
 
----
+See [Wi-Fi HaLow range tests](./range-testing.html) for photos, results, and field notes.

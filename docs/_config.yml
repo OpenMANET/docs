@@ -33,3 +33,5 @@ mermaid:
   # Version of mermaid library
   # Pick an available version from https://cdn.jsdelivr.net/npm/mermaid/
   version: "11.4.1"
+search:
+  focus_shortcut_key: k

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 290" fill="none">
+<defs>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#67716c" opacity=".5"/></pattern>
+ <pattern id="terrain" width="720" height="500" patternUnits="userSpaceOnUse" x="-100" y="-110">
+ <g stroke="#87928b" stroke-width=".85" opacity=".36">
+<path transform="translate(-380 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-371 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-362 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-353 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-344 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-335 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-326 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-317 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-308 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-299 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-290 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-281 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-272 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-263 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-254 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-245 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-236 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-227 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-218 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-209 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-200 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-191 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-182 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-173 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-164 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-155 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-146 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-137 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-128 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-119 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-110 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-101 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-92 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-83 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-74 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-65 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-56 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-47 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-38 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-29 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-20 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-11 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(-2 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(7 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(16 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(25 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(34 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(43 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(52 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(61 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(70 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(79 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(88 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(97 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(106 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(115 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(124 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(133 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(142 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(151 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(160 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(169 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(178 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(187 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(196 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(205 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(214 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(223 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(232 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(241 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(250 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(259 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(268 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(277 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(286 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(295 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(304 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(313 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(322 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(331 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(340 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(349 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(358 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(367 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+<path transform="translate(376 0)" d="M0 0 C50 60 225 3 230 92 S350 167 240 235 S256 330 340 350 S280 430 380 510"/>
+ </g></pattern>
+ <radialGradient id="fade"><stop offset=".32" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="mask"><ellipse cx="245" cy="145" rx="246" ry="152" fill="url(#fade)"/></mask>
+ <g id="node" stroke="#ff782e"><circle r="21" fill="#ff7022" fill-opacity=".09" stroke-opacity=".4"/><circle r="13" fill="#331e13"/><circle r="5" fill="#ff782e"/></g>
+</defs>
+<g mask="url(#mask)"><rect width="470" height="290" fill="url(#grid)"/><rect width="470" height="290" fill="url(#terrain)"/></g>
+<g stroke="#ff8036" stroke-width="1.6" stroke-dasharray="5 5">
+<path d="M91 165 199 64 235 151 91 165 173 232 235 151 347 215 387 92 235 151M199 64 387 92"/>
+</g>
+<use href="#node" x="91" y="165"/><use href="#node" x="199" y="64"/><use href="#node" x="173" y="232"/><use href="#node" x="347" y="215"/><use href="#node" x="387" y="92"/>
+<circle cx="235" cy="151" r="36" fill="#ff782e" fill-opacity=".12" stroke="#ff782e" stroke-opacity=".5"/>
+<circle cx="235" cy="151" r="24" fill="#ff782e"/>
+<path d="M228 159v-3m5 3v-8m5 8v-12m5 12v-17" stroke="#151515" stroke-width="3"/>
+</svg>
