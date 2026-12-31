@@ -1,11 +1,13 @@
 ---
 layout: default
-title: ATAK Voice plugin interop
+title: ATAK Voice Plugin Setup
 parent: Comms (Push-to-Talk)
 nav_order: 3
 permalink: /comms/atak-voice-plugin
 description: Configure the ATAK Voice plugin (Vx) multicast channels to ride the same RTP/UDP flow as an OpenMANET comms talk group.
 ---
+
+# ATAK Voice plugin setup
 
 ## Overview
 

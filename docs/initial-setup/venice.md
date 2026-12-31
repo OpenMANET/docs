@@ -1,10 +1,10 @@
 ---
 layout: default
-title: Gateworks Venice
+title: Gateworks Venice Initial Setup
 parent: Initial Setup
 nav_order: 4
 permalink: /initial-setup/venice
-description: Initial setup guide for Gateworks Venice devices on OpenMANET.
+description: Follow the initial setup instructions for a Gateworks Venice board running OpenMANET mesh firmware.
 ---
 
 # Initial Setup — Gateworks Venice

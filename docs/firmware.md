@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Firmware & Releases
+title: Firmware Downloads and Releases
 nav_order: 2
 permalink: /firmware
-description: Firmware download guidance, naming conventions, and notable changes in recent OpenMANET releases.
+description: Find the OpenMANET firmware image for your board, radio, and interface. Check release notes and compare the features available for your device.
 ---
 
 # Firmware & Releases

@@ -3,7 +3,7 @@ layout: default
 title: Initial Setup
 nav_order: 3
 has_children: true
-description: Step-by-step setup guides for all supported OpenMANET devices.
+description: Set up an OpenMANET mesh node on Raspberry Pi, HaLowLink 2, Heltec HT-HD01 V2, or Gateworks Venice with the guide for your hardware.
 ---
 
 # Initial Setup

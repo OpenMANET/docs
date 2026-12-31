@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Networking
+title: Mesh Networking and IP Addressing
 nav_order: 5
 permalink: /networking
 description: Explains the flat OpenMANET topology, addressing plan, and how mesh gates, mesh points, DHCP, MDNS, and BATMAN-V all fit together.

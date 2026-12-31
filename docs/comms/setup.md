@@ -1,11 +1,13 @@
 ---
 layout: default
-title: Setting up comms
+title: Set Up Push-to-Talk Voice
 parent: Comms (Push-to-Talk)
 nav_order: 2
 permalink: /comms/setup
 description: Enable push-to-talk comms on an OpenMANET node — config keys, control source selection, hardware wiring, and verification.
 ---
+
+# Set up push-to-talk voice
 
 ## 1. Prerequisites
 

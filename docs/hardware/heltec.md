@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Heltec
+title: Heltec HT-HD01 V2 Hardware
 parent: Hardware
 nav_order: 3
 permalink: /hardware/heltec

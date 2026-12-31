@@ -4,8 +4,10 @@ title: OpenMANETd Daemon
 nav_order: 10
 has_children: true
 permalink: /openmanetd
-description: openmanetd is the core management daemon for the OpenMANET mesh network.
+description: Explore the openmanetd management daemon, including node discovery, IP addressing, configuration, and API examples.
 ---
+
+# OpenMANETd management daemon
 
 ## Overview
 
@@ -444,7 +446,7 @@ curl http://127.0.0.1:8087/openmanet.service.v1.StatusService/GetServiceStatus
 - [GNSS/GPS Configuration](gnss) - GPS integration details
 - [Networking](networking) - Mesh networking setup
 - [Hardware](hardware) - Supported hardware platforms
-- [Initial Setup](initial-setup) - Device configuration guide
+- [Initial Setup](initial-setup.html) - Device configuration guide
 
 ## External Resources
 

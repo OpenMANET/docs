@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Web UI
+title: Web UI for Mesh Node Management
 nav_order: 13
 permalink: /web-ui
-description: Browser-based management and operations interface for OpenMANET nodes.
+description: Access the OpenMANET Web UI to check mesh topology, configure voice and GPS, and adjust Wi-Fi HaLow link settings.
 ---
 
 # OpenMANET Web UI (Experimental)
@@ -217,7 +217,7 @@ The adjustment gives the radio time to receive an acknowledgment. It cannot impr
 
 ## See also
 
-- [Initial Setup](./initial-setup) — first-boot provisioning walkthrough that uses the Setup Wizard.
+- [Initial Setup](./initial-setup.html) — first-boot provisioning walkthrough that uses the Setup Wizard.
 - [Comms (Push-to-Talk)](./comms) — the PTT subsystem behind the Comms page.
 - [BLOS](./blos) — architecture and prerequisites for the BLOS page.
 - [GNSS / GPS](./gnss) — GPS subsystem the GPS page visualizes.

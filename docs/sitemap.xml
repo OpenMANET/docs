@@ -1,0 +1,15 @@
+---
+layout: null
+permalink: /sitemap.xml
+nav_exclude: true
+search_exclude: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% assign guides = site.pages | sort: 'url' -%}
+{% for guide in guides -%}
+  {% if guide.nav_order and guide.sitemap != false -%}
+  <url><loc>{{ guide.url | absolute_url | xml_escape }}</loc></url>
+  {% endif -%}
+{% endfor -%}
+</urlset>

@@ -1,11 +1,13 @@
 ---
 layout: default
-title: How comms works
+title: How Push-to-Talk Voice Works
 parent: Comms (Push-to-Talk)
 nav_order: 1
 permalink: /comms/how-it-works
 description: How the OpenMANET push-to-talk comms pipeline moves audio between nodes — talk groups, multicast RTP, Opus, half-duplex, and FEC adaptation.
 ---
+
+# How push-to-talk voice works
 
 ## Pipeline at a glance
 

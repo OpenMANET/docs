@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Troubleshooting
+title: Mesh Connectivity Troubleshooting
 nav_order: 7
 permalink: /troubleshooting
 description: Quick checks for mesh connectivity, hostname access via mDNS, and a recommended recovery path if setup gets messy.

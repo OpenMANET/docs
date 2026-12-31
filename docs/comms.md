@@ -7,6 +7,8 @@ permalink: /comms
 description: Multicast push-to-talk voice comms for OpenMANET nodes — architecture overview and per-device setup.
 ---
 
+# Push-to-talk voice
+
 ## Overview
 
 Comms is the OpenMANET push-to-talk (PTT) voice subsystem. It runs as part of `openmanetd` and carries live audio between nodes over the mesh using Opus-encoded RTP on multicast UDP. A node can run one or more parallel **talk groups** (each on its own multicast address/port), enforce half-duplex within each group, and source PTT events from a selected control source. A browser-only **web mode** is also available for nodes that have no sound card at all.
